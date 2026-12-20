@@ -299,7 +299,7 @@
       document.getElementById("next-btn").classList.add("hidden");
 
       const deDisplay = document.getElementById("german-display");
-      if (q.germanText && q.type !== "order") {
+      if (false) {
         deDisplay.innerHTML = `
           <span class="de" style="font-size:1.3rem; font-weight:700; margin-left:8px;">${q.germanText}</span>
           <button class="btn-audio" onclick="speakGerman('${q.germanText.replace(/'/g, "\\'")}', '${q.audioUrl || ""}', 1)">🔊 استمع</button>
@@ -379,7 +379,7 @@
       if (isCorrect) score++;
       const fb = document.getElementById("feedback-area");
       fb.innerHTML = `<div class="explanation"><strong>${isCorrect ? "✅ إجابة صحيحة!" : "❌ إجابة غير صحيحة."}</strong><br>${q.explanation}</div>`;
-      if (q.germanText) speakGerman(q.germanText, q.audioUrl || "", 1);
+      if (isCorrect && q.germanText) speakGerman(q.germanText, q.audioUrl || "", 1);
       document.getElementById("next-btn").classList.remove("hidden");
     }
 
