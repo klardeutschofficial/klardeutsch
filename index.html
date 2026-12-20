@@ -165,18 +165,20 @@
       }
     }
 
-    function fallbackSpeak(text, rate = 1.0) {
+   function fallbackSpeak(text, rate = 1.0) {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'de-DE';
-        u.rate = rate;
-        const voices = window.speechSynthesis.getVoices();
-        const germanVoice =
-          voices.find(v => v.lang === 'de-DE' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Online'))) ||
-          voices.find(v => v.lang.startsWith('de'));
-        if (germanVoice) u.voice = germanVoice;
-        window.speechSynthesis.speak(u);
+        setTimeout(() => {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'de-DE';
+          u.rate = rate;
+          const voices = window.speechSynthesis.getVoices();
+          const germanVoice =
+            voices.find(v => v.lang === 'de-DE' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Online'))) ||
+            voices.find(v => v.lang.startsWith('de'));
+          if (germanVoice) u.voice = germanVoice;
+          window.speechSynthesis.speak(u);
+        }, 30);
       }
     }
 
@@ -281,7 +283,7 @@
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn-audio" onclick="speakGerman('${p.de.replace(/'/g, "\\'")}', '${p.audioUrl || ""}', 1)">🔊</button>
-            <button class="btn-audio" onclick="speakGerman('${p.de.replace(/'/g, "\\'")}', '${p.audioUrl || ""}', 0.75)">🐢</button>
+            <button class="btn-audio" onclick="speakGerman('${p.de.replace(/'/g, "\\'")}', '${p.audioUrl || ""}', 0.55)">🐢</button>
           </div>
         </div>
       `).join("");
