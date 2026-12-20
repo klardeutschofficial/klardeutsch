@@ -1,0 +1,98 @@
+{
+  "lessonId": "a1-02",
+  "level": "A1",
+  "title": "التحيات والتعارف الرسمي وغير الرسمي | Begrüßung & Kennenlernen",
+  "videoScript": {
+    "intro": "Hallo und herzlich willkommen! مرحبا بكم في قناة KlarDeutsch. اليوم سنتعلم كيف نحيي الآخرين ونعرف أنفسنا بالألمانية بطريقة رسمية وغير رسمية.",
+    "vocabulary": [
+      {
+        "de": "Guten Tag",
+        "ar": "نهار سعيد (رسمي)",
+        "exampleDe": "Guten Tag, Frau Müller.",
+        "exampleAr": "نهار سعيد، سيدتي مولر."
+      },
+      {
+        "de": "Hallo",
+        "ar": "مرحباً (غير رسمي)",
+        "exampleDe": "Hallo, ich heiße Anna.",
+        "exampleAr": "مرحباً، أُدعى أنا."
+      },
+      {
+        "de": "Wie heißen Sie?",
+        "ar": "ما اسمك؟ (رسمي)",
+        "exampleDe": "Guten Morgen, wie heißen Sie?",
+        "exampleAr": "صباح الخير، ما اسمك الكريم؟"
+      },
+      {
+        "de": "Wie heißt du?",
+        "ar": "ما اسمك؟ (غير رسمي)",
+        "exampleDe": "Hallo! Wie heißt du?",
+        "exampleAr": "مرحباً! ما اسمك؟"
+      },
+      {
+        "de": "Auf Wiedersehen",
+        "ar": "إلى اللقاء (رسمي)",
+        "exampleDe": "Tschüss und Auf Wiedersehen!",
+        "exampleAr": "سلام وإلى اللقاء!"
+      }
+    ],
+    "outro": "أحسنت! لقد أتممت درس اليوم. الآن اختبر معلوماتك عبر الإجابة على الأسئلة التفاعلية أدناه ولا تنسَ الاشتراك في القناة!"
+  },
+  "quiz": [
+    {
+      "type": "multiple_choice",
+      "question": "كيف تحيي شخصاً تكبره سناً أو في موقف رسمـي صباحاً؟",
+      "ttsText": "Guten Tag",
+      "options": [
+        "Hallo",
+        "Guten Tag",
+        "Tschüss"
+      ],
+      "answer": "Guten Tag"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ما هي العبارة المناسبة لسؤال شخص عن اسمه بطريقة رسمية؟",
+      "ttsText": "Wie heißen Sie?",
+      "options": [
+        "Wie heißt du?",
+        "Wie heißen Sie?",
+        "Wer bist du?"
+      ],
+      "answer": "Wie heißen Sie?"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "اختر التحية غير الرسمية (مع الأصدقاء):",
+      "ttsText": "Hallo",
+      "options": [
+        "Guten Tag",
+        "Hallo",
+        "Auf Wiedersehen"
+      ],
+      "answer": "Hallo"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ما معنى كلمة 'Auf Wiedersehen' بالعربية؟",
+      "ttsText": "Auf Wiedersehen",
+      "options": [
+        "صباح الخير",
+        "إلى اللقاء",
+        "شكراً جزيلاً"
+      ],
+      "answer": "إلى اللقاء"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "كيف تسأل صديقك عن اسمه؟",
+      "ttsText": "Wie heißt du?",
+      "options": [
+        "Wie heißt du?",
+        "Wie heißen Sie?",
+        "Guten Tag"
+      ],
+      "answer": "Wie heißt du?"
+    }
+  ]
+}
