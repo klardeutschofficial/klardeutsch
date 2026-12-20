@@ -213,7 +213,11 @@
           listEl.innerHTML = `<p style="color: var(--muted);">لا توجد دروس مضافة حالياً.</p>`;
           return;
         }
-
+        let savedProgress = {};
+        try {
+          savedProgress = JSON.parse(localStorage.getItem("klardeutsch_progress") || "{}");
+        } catch {}
+        
         const itemsHtml = await Promise.all(files.map(async f => {
           const id = f.name.replace(/\.json$/, "");
           let title = id;
@@ -233,7 +237,10 @@
                 <div style="font-weight:700; font-size:1.05rem;">${title}</div>
                 <div style="color:var(--muted); font-size:0.85rem; margin-top:4px;" class="de">${id}</div>
               </div>
-              <span class="badge">${level}</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                ${savedProgress[id] ? `<span style="background:rgba(34,197,94,0.2); border:1px solid var(--success); color:var(--success); padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;">✅ ${savedProgress[id].score}/${savedProgress[id].total}</span>` : ""}
+                <span class="badge">${level}</span>
+              </div>
             </a>
           `;
         }));
@@ -434,6 +441,12 @@
         document.getElementById("quiz-card").classList.add("hidden");
         document.getElementById("result-card").classList.remove("hidden");
         document.getElementById("score-text").textContent = `نتيجتك: ${score} من ${LESSON_DATA.questions.length}`;
+       // حفظ نتيجة الدرس في متصفح الطالب
+        try {
+          const saved = JSON.parse(localStorage.getItem("klardeutsch_progress") || "{}");
+          saved[LESSON_DATA.lessonId] = { score: score, total: LESSON_DATA.questions.length };
+          localStorage.setItem("klardeutsch_progress", JSON.stringify(saved));
+        } catch {}
       }
     }
 
