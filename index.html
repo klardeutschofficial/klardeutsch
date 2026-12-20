@@ -1,365 +1,41 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KlarDeutsch — التمارين التفاعلية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-start: #1E293B;
-      --bg-end: #0F172A;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.12);
-      --red: #E60000;
-      --gold: #FFCE00;
-      --white: #FFFFFF;
-      --muted: #CBD5E1;
-      --success: #22C55E;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
-      color: var(--white);
-      min-height: 100vh;
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-    }
-    .container { width: 100%; max-width: 720px; }
-    .header {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px 20px; margin-bottom: 20px;
-    }
-    .brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 0.5px; }
-    .brand span { color: var(--gold); }
-    .badge { background: var(--red); color: var(--white); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 24px; margin-bottom: 18px;
-      backdrop-filter: blur(8px);
-    }
-    h1 { font-size: 1.4rem; margin-bottom: 8px; }
-    .de { font-family: 'Montserrat', sans-serif; direction: ltr; unicode-bidi: embed; display: inline-block; }
-    .phrase-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px; border-bottom: 1px solid var(--border); gap: 10px;
-    }
-    .phrase-row:last-child { border-bottom: none; }
-    .btn-audio {
-      background: rgba(255, 206, 0, 0.15); border: 1px solid var(--gold);
-      color: var(--gold); border-radius: 10px; padding: 6px 12px;
-      cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.85rem;
-    }
-    .btn-audio:hover { background: var(--gold); color: #0F172A; }
-    .option-btn, .word-chip {
-      width: 100%; text-align: right; background: rgba(255,255,255,0.08);
-      border: 1px solid var(--border); color: var(--white);
-      padding: 14px 16px; border-radius: 12px; margin-top: 10px;
-      cursor: pointer; font-family: inherit; font-size: 1rem; transition: 0.2s;
-    }
-    .option-btn:hover { border-color: var(--gold); background: rgba(255,206,0,0.1); }
-    .option-btn.correct { background: rgba(34,197,94,0.2); border-color: var(--success); }
-    .option-btn.wrong { background: rgba(230,0,0,0.25); border-color: var(--red); }
-    .word-bank, .answer-box {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 48px;
-      padding: 10px; border-radius: 12px; background: rgba(0,0,0,0.25); direction: ltr;
-    }
-    .word-chip { width: auto; margin-top: 0; padding: 8px 14px; font-family: 'Montserrat', sans-serif; }
-    .btn-primary {
-      background: var(--gold); color: #0F172A; border: none;
-      padding: 12px 24px; border-radius: 12px; font-family: inherit;
-      font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 16px; width: 100%;
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .explanation {
-      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
-      background: rgba(255,255,255,0.08); border-right: 4px solid var(--gold);
-      color: var(--muted); font-size: 0.95rem;
-    }
-    .progress { height: 6px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
-    .progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width 0.3s; }
-    .hidden { display: none; }
-    details summary { cursor: pointer; font-weight: 700; color: var(--gold); font-size: 1.05rem; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="brand">Klar<span>Deutsch</span></div>
-      <div class="badge" id="level-badge">A1</div>
-    </div>
-
-    <div class="card">
-      <h1 id="lesson-title">جاري تحميل الدرس...</h1>
-      <details style="margin-top: 12px;">
-        <summary>🎧 ملخص سريع للجمل (اضغط للاستماع)</summary>
-        <div id="summary-list" style="margin-top: 10px;"></div>
-      </details>
-    </div>
-
-    <div class="card" id="quiz-card">
-      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
-      <div id="question-counter" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 8px;"></div>
-      <h2 id="question-prompt" style="font-size: 1.15rem; margin-bottom: 10px;"></h2>
-      <div id="german-display" style="margin-bottom: 12px;"></div>
-      <div id="interaction-area"></div>
-      <div id="feedback-area"></div>
-      <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">السؤال التالي ←</button>
-    </div>
-
-    <div class="card hidden" id="result-card" style="text-align: center;">
-      <h2 style="font-size: 1.6rem; color: var(--gold);">أحسنت! 🎉</h2>
-      <p id="score-text" style="font-size: 1.2rem; margin: 14px 0;"></p>
-      <button class="btn-primary" onclick="location.reload()">إعادة التمرين ↻</button>
-    </div>
-  </div>
-
-  <script>
-    const DEFAULT_LESSON = {
-      lessonId: "a1-01",
-      title: "الدرس 1: الحروف الألمانية والنطق الصحيح",
-      level: "A1",
-      summaryPhrases: [
-        { de: "Wasser", ar: "ماء (حرف W يُنطق V)", audioUrl: "" },
-        { de: "Vater", ar: "أب (حرف V يُنطق F)", audioUrl: "" },
-        { de: "Zeit", ar: "وقت (حرف Z يُنطق TS)", audioUrl: "" },
-        { de: "Straße", ar: "شارع (حرف ß يُنطق SS)", audioUrl: "" }
-      ],
-      questions: [
-        {
-          type: "mcq",
-          prompt: "كيف يُنطق حرف W في الكلمة الألمانية التالية؟",
-          germanText: "Wasser",
-          audioUrl: "",
-          options: [
-            { text: "مثل حرف V (فاسر)", isCorrect: true },
-            { text: "مثل حرف W الإنجليزي (واسر)", isCorrect: false },
-            { text: "مثل حرف F (فاسر خفيفة)", isCorrect: false }
-          ],
-          explanation: "في اللغة الألمانية، الحرف W يُنطق دائماً مثل صوت V في الإنجليزية."
-        },
-        {
-          type: "mcq",
-          prompt: "ما هي الكلمة التي تعني «شارع» وتحتوي على الحرف الخاص ß؟",
-          germanText: "",
-          audioUrl: "",
-          options: [
-            { text: "Straße", isCorrect: true },
-            { text: "Zeit", isCorrect: false },
-            { text: "Vater", isCorrect: false }
-          ],
-          explanation: "الحرف ß (Eszett) يُنطق كحرف سين مشدد (ss)."
-        },
-        {
-          type: "order",
-          prompt: "رتّب الكلمات لتكوين الجملة: «هذا ماء»",
-          germanText: "Das ist Wasser",
-          audioUrl: "",
-          words: ["Wasser", "Das", "ist"],
-          correctOrder: ["Das", "ist", "Wasser"],
-          explanation: "الترتيب الصحيح في الجملة الخبرية البسيطة: الفاعل + الفعل + الخبر."
-        },
-        {
-          type: "fill",
-          prompt: "أكمل الفراغ بالكلمة الصحيحة التي تعني «أب»:",
-          sentenceBefore: "Mein",
-          sentenceAfter: "kommt aus Deutschland.",
-          correctAnswer: "Vater",
-          options: ["Vater", "Wasser", "Straße"],
-          audioUrl: "",
-          explanation: "كلمة Vater تعني «أب» ويُنطق حرف V فيها مثل حرف F."
-        }
-      ]
-    };
-
-    let LESSON_DATA = DEFAULT_LESSON;
-    let currentIdx = 0;
-    let score = 0;
-    let answered = false;
-
-    function speakGerman(text, audioUrl = "", rate = 1.0) {
-      if (audioUrl) {
-        const audio = new Audio(audioUrl);
-        audio.playbackRate = rate;
-        audio.play().catch(() => fallbackSpeak(text, rate));
-      } else {
-        fallbackSpeak(text, rate);
-      }
-    }
-
-    function fallbackSpeak(text, rate = 1.0) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'de-DE';
-        u.rate = rate;
-
-        const voices = window.speechSynthesis.getVoices();
-        const germanVoice =
-          voices.find(v => v.lang === 'de-DE' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Online'))) ||
-          voices.find(v => v.lang.startsWith('de'));
-
-        if (germanVoice) {
-          u.voice = germanVoice;
-        }
-
-        window.speechSynthesis.speak(u);
-      }
-    }
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-    }
-
-    async function loadLesson() {
+async function loadLesson() {
       const params = new URLSearchParams(window.location.search);
       const lessonId = params.get("lesson");
       if (!lessonId) return DEFAULT_LESSON;
       try {
         const res = await fetch(`./lessons/${lessonId}.json`);
         if (!res.ok) throw new Error();
-        const data = await res.json();
-        return data.quiz_data || data;
+        const raw = await res.json();
+        const data = raw.quiz_data || raw;
+
+        // إذا كان الملف بصيغة Gemini الجديدة (videoScript / quiz) نحوّله تلقائياً
+        if (data.quiz && !data.questions) {
+          const vocab = (data.videoScript && data.videoScript.vocabulary) || [];
+          return {
+            lessonId: data.lessonId || lessonId,
+            title: data.title || `الدرس: ${lessonId}`,
+            level: data.level || "A1",
+            summaryPhrases: vocab.map(v => ({
+              de: v.de,
+              ar: `${v.ar}${v.exampleDe ? ` — ${v.exampleDe}` : ""}`,
+              audioUrl: ""
+            })),
+            questions: data.quiz.map(q => ({
+              type: "mcq",
+              prompt: q.question || q.prompt || "",
+              germanText: q.ttsText || q.germanText || "",
+              audioUrl: "",
+              options: (q.options || []).map(opt => ({
+                text: typeof opt === "string" ? opt : opt.text,
+                isCorrect: typeof opt === "string" ? opt === q.answer : !!opt.isCorrect
+              })),
+              explanation: q.explanation || `الإجابة الصحيحة: ${q.answer || ""}`
+            }))
+          };
+        }
+
+        return data;
       } catch {
         return DEFAULT_LESSON;
       }
     }
-
-    function initQuiz(data) {
-      LESSON_DATA = data;
-      document.getElementById("lesson-title").textContent = data.title;
-      document.getElementById("level-badge").textContent = data.level || "A1";
-
-      const summaryList = document.getElementById("summary-list");
-      summaryList.innerHTML = (data.summaryPhrases || []).map(p => `
-        <div class="phrase-row">
-          <div>
-            <strong class="de" style="font-size:1.05rem;">${p.de}</strong>
-            <div style="color:var(--muted); font-size:0.9rem;">${p.ar}</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-audio" onclick="speakGerman('${p.de.replace(/'/g, "\\'")}', '${p.audioUrl || ""}', 1)">🔊</button>
-            <button class="btn-audio" onclick="speakGerman('${p.de.replace(/'/g, "\\'")}', '${p.audioUrl || ""}', 0.75)">🐢</button>
-          </div>
-        </div>
-      `).join("");
-
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      answered = false;
-      const q = LESSON_DATA.questions[currentIdx];
-      document.getElementById("question-counter").textContent = `السؤال ${currentIdx + 1} من ${LESSON_DATA.questions.length}`;
-      document.getElementById("progress-bar").style.width = `${(currentIdx / LESSON_DATA.questions.length) * 100}%`;
-      document.getElementById("question-prompt").textContent = q.prompt;
-      document.getElementById("feedback-area").innerHTML = "";
-      document.getElementById("next-btn").classList.add("hidden");
-
-      const deDisplay = document.getElementById("german-display");
-      if (q.germanText && q.type !== "order") {
-        deDisplay.innerHTML = `
-          <span class="de" style="font-size:1.3rem; font-weight:700; margin-left:8px;">${q.germanText}</span>
-          <button class="btn-audio" onclick="speakGerman('${q.germanText.replace(/'/g, "\\'")}', '${q.audioUrl || ""}', 1)">🔊 استمع</button>
-        `;
-      } else {
-        deDisplay.innerHTML = "";
-      }
-
-      const area = document.getElementById("interaction-area");
-      area.innerHTML = "";
-
-      if (q.type === "mcq") {
-        q.options.forEach(opt => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn";
-          btn.textContent = opt.text;
-          btn.onclick = () => checkMcq(btn, opt.isCorrect, q);
-          area.appendChild(btn);
-        });
-      } else if (q.type === "fill") {
-        area.innerHTML = `<div class="de" style="font-size:1.2rem; margin-bottom:12px;">${q.sentenceBefore} <strong style="color:var(--gold)">______</strong> ${q.sentenceAfter}</div>`;
-        q.options.forEach(opt => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn de";
-          btn.textContent = opt;
-          btn.onclick = () => checkMcq(btn, opt === q.correctAnswer, q);
-          area.appendChild(btn);
-        });
-      } else if (q.type === "order") {
-        let selected = [];
-        const answerBox = document.createElement("div");
-        answerBox.className = "answer-box";
-        const wordBank = document.createElement("div");
-        wordBank.className = "word-bank";
-
-        q.words.forEach(w => {
-          const chip = document.createElement("button");
-          chip.className = "word-chip";
-          chip.textContent = w;
-          chip.onclick = () => {
-            if (answered) return;
-            if (selected.includes(w)) {
-              selected = selected.filter(x => x !== w);
-              wordBank.appendChild(chip);
-            } else {
-              selected.push(w);
-              answerBox.appendChild(chip);
-            }
-          };
-          wordBank.appendChild(chip);
-        });
-
-        const checkBtn = document.createElement("button");
-        checkBtn.className = "btn-primary";
-        checkBtn.textContent = "تحقق من الإجابة";
-        checkBtn.onclick = () => {
-          if (answered) return;
-          const isCorrect = JSON.stringify(selected) === JSON.stringify(q.correctOrder);
-          finishQuestion(isCorrect, q);
-          checkBtn.classList.add("hidden");
-        };
-
-        area.appendChild(answerBox);
-        area.appendChild(wordBank);
-        area.appendChild(checkBtn);
-      }
-    }
-
-    function checkMcq(btn, isCorrect, q) {
-      if (answered) return;
-      btn.classList.add(isCorrect ? "correct" : "wrong");
-      finishQuestion(isCorrect, q);
-    }
-
-    function finishQuestion(isCorrect, q) {
-      answered = true;
-      if (isCorrect) score++;
-      const fb = document.getElementById("feedback-area");
-      fb.innerHTML = `<div class="explanation"><strong>${isCorrect ? "✅ إجابة صحيحة!" : "❌ إجابة غير صحيحة."}</strong><br>${q.explanation}</div>`;
-      if (q.germanText) speakGerman(q.germanText, q.audioUrl || "", 1);
-      document.getElementById("next-btn").classList.remove("hidden");
-    }
-
-    function nextQuestion() {
-      currentIdx++;
-      if (currentIdx < LESSON_DATA.questions.length) {
-        renderQuestion();
-      } else {
-        document.getElementById("progress-bar").style.width = "100%";
-        document.getElementById("quiz-card").classList.add("hidden");
-        document.getElementById("result-card").classList.remove("hidden");
-        document.getElementById("score-text").textContent = `نتيجتك: ${score} من ${LESSON_DATA.questions.length}`;
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const data = await loadLesson();
-      initQuiz(data);
-    });
-  </script>
-</body>
-</html>
