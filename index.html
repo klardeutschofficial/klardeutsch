@@ -374,31 +374,26 @@
       finishQuestion(isCorrect, q);
     }
 
- function playErrorSound() {
+function playErrorSound() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
 
-        const notes = [
-          { freq: 330, start: 0, dur: 0.14 },
-          { freq: 220, start: 0.15, dur: 0.25 }
-        ];
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
 
-        notes.forEach(n => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(n.freq, now + n.start);
+        osc.type = "triangle"; // صوت صافي وواضح جداً
+        osc.frequency.setValueAtTime(185, now); // نغمة "طوووط" عميقة وواضحة
 
-          gain.gain.setValueAtTime(0.4, now + n.start);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + n.start + n.dur);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.setValueAtTime(0.45, now + 0.35); // ثبات الصوت طوال المدة
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.48); // خفوت سريع في النهاية
 
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + n.start);
-          osc.stop(now + n.start + n.dur);
-        });
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.5);
       } catch {}
     }
 
