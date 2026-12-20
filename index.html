@@ -241,24 +241,7 @@
         const vocab = (data.videoScript && data.videoScript.vocabulary) || [];
         return {
           lessonId: data.lessonId || lessonId,
-          title: data.title || `الدرس: ${lessonId}`,
-          level: data.level || "A1",
-          summaryPhrases: vocab.map(v => ({
-            de: v.de,
-            ar: v.ar || "",
-            exampleDe: v.exampleDe || "",
-            audioUrl: ""
-          })),
-          questions: data.quiz.map(q => ({
-            type: "mcq",
-            prompt: q.question || q.prompt || "",
-            germanText: q.ttsText || q.germanText || "",
-            audioUrl: "",
-            options: (q.options || []).map(opt => ({
-              text: typeof opt === "string" ? opt : opt.text,
-              isCorrect: typeof opt === "string" ? opt === q.answer : !!opt.isCorrect
-            })),
-            explanation: q.explanation || `الإجابة الصحيحة: ${q.answer || ""}`
+          title: data.title || `الدرس: ${lessonId}`, level: data.level \vert{}\vert{} "A1", summaryPhrases: vocab.map(v => ({ de: v.de, ar: v.ar \vert{}\vert{} "", exampleDe: v.exampleDe \vert{}\vert{} "", audioUrl: "" })), questions: data.quiz.map(q => ({ type: "mcq", prompt: q.question \vert{}\vert{} q.prompt \vert{}\vert{} "", germanText: q.ttsText \vert{}\vert{} q.germanText \vert{}\vert{} "", audioUrl: "", options: (q.options \vert{}\vert{} []).map(opt => ({ text: typeof opt === "string" ? opt : opt.text, isCorrect: typeof opt === "string" ? opt === q.answer : !!opt.isCorrect })), explanation: q.explanation \vert{}\vert{} `الإجابة الصحيحة: ${q.answer || ""}`
           }))
         };
       }
@@ -276,8 +259,7 @@
         <div class="phrase-row">
           <div style="flex: 1;">
             <strong class="de" style="font-size:1.05rem;">${p.de}</strong>
-            <div style="color:var(--muted); font-size:0.9rem;">${p.ar}</div>
-            ${p.exampleDe ? `<span class="de-example">${p.exampleDe}</span>` : ""}
+            <div style="color:var(--muted); font-size:0.9rem;">${p.ar}</div>${p.exampleDe ? `<span class="de-example">${p.exampleDe}</span>` : ""}
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn-audio" onclick="speakGerman('${p.de.replace(/'/g, "\\'")}', '${p.audioUrl || ""}', 1)">🔊</button>
@@ -289,11 +271,10 @@
       renderQuestion();
     }
 
-   function renderQuestion() {
+    function renderQuestion() {
       answered = false;
       const q = LESSON_DATA.questions[currentIdx];
-      document.getElementById("question-counter").textContent = `السؤال ${currentIdx + 1} من ${LESSON_DATA.questions.length}`;
-      document.getElementById("progress-bar").style.width = `${(currentIdx / LESSON_DATA.questions.length) * 100}%`;
+      document.getElementById("question-counter").textContent = `السؤال ${currentIdx + 1} من ${LESSON_DATA.questions.length}`; document.getElementById("progress-bar").style.width = `${(currentIdx / LESSON_DATA.questions.length) * 100}%`;
       document.getElementById("question-prompt").textContent = q.prompt;
       document.getElementById("feedback-area").innerHTML = "";
       document.getElementById("next-btn").classList.add("hidden");
@@ -308,74 +289,16 @@
         deDisplay.innerHTML = "";
       }
 
-    function checkMcq(btn, isCorrect, q) {
-      if (answered) return;
-      btn.classList.add(isCorrect ? "correct" : "wrong");
-      finishQuestion(isCorrect, q);
-    }
+      const area = document.getElementById("interaction-area");
+      area.innerHTML = "";
 
-function playErrorSound() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = "triangle"; // صوت صافي وواضح جداً
-        osc.frequency.setValueAtTime(185, now); // نغمة "طوووط" عميقة وواضحة
-
-        gain.gain.setValueAtTime(0.45, now);
-        gain.gain.setValueAtTime(0.45, now + 0.35); // ثبات الصوت طوال المدة
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.48); // خفوت سريع في النهاية
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.5);
-      } catch {}
-    }
-
-    function finishQuestion(isCorrect, q) {
-      answered = true;
-      if (isCorrect) {
-        score++;
-        if (q.germanText) speakGerman(q.germanText, q.audioUrl || "", 1);
-      } else {
-        playErrorSound();
-      }
-      const fb = document.getElementById("feedback-area");
-      fb.innerHTML = `<div class="explanation"><strong>${isCorrect ? "✅ إجابة صحيحة!" : "❌ إجابة غير صحيحة."}</strong><br>${q.explanation}</div>`;
-      document.getElementById("next-btn").classList.remove("hidden");
-    }
-
-    function nextQuestion() {
-      currentIdx++;
-      if (currentIdx < LESSON_DATA.questions.length) {
-        renderQuestion();
-      } else {
-        document.getElementById("progress-bar").style.width = "100%";
-        document.getElementById("quiz-card").classList.add("hidden");
-        document.getElementById("result-card").classList.remove("hidden");
-        document.getElementById("score-text").textContent = `نتيجتك: ${score} من ${LESSON_DATA.questions.length}`;
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const params = new URLSearchParams(window.location.search);
-      const lessonId = params.get("lesson");
-      if (!lessonId) {
-        loadLessonsList();
-        return;
-      }
-      try {
-        const data = await loadLesson(lessonId);
-        initQuiz(data);
-      } catch {
-        loadLessonsList();
-      }
-    });
-  </script>
-</body>
-</html>
+      if (q.type === "mcq") {
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = opt.text;
+          btn.onclick = () => checkMcq(btn, opt.isCorrect, q);
+          area.appendChild(btn);
+        });
+      } else if (q.type === "fill") {
+        area.innerHTML = `<div class="de" style="font-size:
