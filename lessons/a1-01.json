@@ -1,0 +1,98 @@
+{
+  "lessonId": "a1-01",
+  "level": "A1",
+  "title": "أهلاً بك! الحروف الألمانية والنطق الصحيح | Willkommen!",
+  "videoScript": {
+    "intro": "Hallo! مرحبا بكم في قناة KlarDeutsch. أنا معلمكم الألماني. اليوم سنبدأ رحلتنا في تعلم اللغة الألمانية مع أساسيات النطق والحروف الأبجدية. Bereit? Let's go!",
+    "vocabulary": [
+      {
+        "de": "Das Alphabet",
+        "ar": "الأبجدية",
+        "exampleDe": "Das deutsche Alphabet hat 30 Buchstaben.",
+        "exampleAr": "الأبجدية الألمانية تحتوي على 30 حرفاً."
+      },
+      {
+        "de": "Guten Tag",
+        "ar": "نهارك سعيد / أهلاً بك",
+        "exampleDe": "Guten Tag, wie geht es Ihnen?",
+        "exampleAr": "نهارك سعيد، كيف حالك؟"
+      },
+      {
+        "de": "Danke",
+        "ar": "شكراً",
+        "exampleDe": "Danke schön für deine Hilfe.",
+        "exampleAr": "شكراً جزيلاً على مساعدتك."
+      },
+      {
+        "de": "Ja",
+        "ar": "نعم",
+        "exampleDe": "Ja, ich spreche ein bisschen Deutsch.",
+        "exampleAr": "نعم، أنا أتحدث القليل من الألمانية."
+      },
+      {
+        "de": "Nein",
+        "ar": "لا",
+        "exampleDe": "Nein, das ist nicht richtig.",
+        "exampleAr": "لا، هذا ليس صحيحاً."
+      }
+    ],
+    "outro": "أحسنت! لقد أنهيت درس الأساسيات بنجاح. الآن اختبر معلوماتك عبر الإجابة على الاختبار التفاعلي أدناه ولا تنسَ الاشتراك في القناة!"
+  },
+  "quiz": [
+    {
+      "type": "multiple_choice",
+      "question": "كيف تُحيي شخصاً في فترة ما بعد الظهر باللغة الألمانية؟",
+      "ttsText": "Guten Tag",
+      "options": [
+        "Guten Morgen",
+        "Guten Tag",
+        "Gute Nacht"
+      ],
+      "answer": "Guten Tag"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ما هي الكلمة الألمانية التي تعني 'شكراً'؟",
+      "ttsText": "Danke",
+      "options": [
+        "Bitte",
+        "Danke",
+        "Hallo"
+      ],
+      "answer": "Danke"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ما هو المعنى الصحيح لكلمة 'Ja'؟",
+      "ttsText": "Ja",
+      "options": [
+        "لا",
+        "نعم",
+        "ربما"
+      ],
+      "answer": "نعم"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "اختر النفي الصحيح باللغة الألمانية:",
+      "ttsText": "Nein",
+      "options": [
+        "Nein",
+        "Danke",
+        "Tschüss"
+      ],
+      "answer": "Nein"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ماذا تعني كلمة 'Das Alphabet' بالعربية؟",
+      "ttsText": "Das Alphabet",
+      "options": [
+        "الأرقام",
+        "الأبجدية",
+        "الكلمات"
+      ],
+      "answer": "الأبجدية"
+    }
+  ]
+}
