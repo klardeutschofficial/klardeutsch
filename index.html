@@ -165,31 +165,38 @@
       }
     }
 
-   function fallbackSpeak(text, rate = 1.0) {
+  let cachedGermanVoice = null;
+
+    function getBestGermanVoice() {
+      if (cachedGermanVoice) return cachedGermanVoice;
+      const preferredVoices = [
+        "Microsoft Katja Online (Natural)",
+        "Microsoft Conrad Online (Natural)",
+        "Microsoft Amala Online (Natural)",
+        "Google Deutsch",
+        "Anna"
+      ];
+      const voices = window.speechSynthesis.getVoices();
+      cachedGermanVoice =
+        preferredVoices.map(name => voices.find(v => v.name.includes(name))).find(Boolean) ||
+        voices.find(v => v.lang === 'de-DE' && (v.name.includes('Natural') || v.name.includes('Online') || v.name.includes('Google'))) ||
+        voices.find(v => v.lang === 'de-DE') ||
+        voices.find(v => v.lang.startsWith('de')) ||
+        null;
+      return cachedGermanVoice;
+    }
+
+    function fallbackSpeak(text, rate = 1.0) {
       if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        setTimeout(() => {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'de-DE';
-          u.rate = rate;
-
-          const preferredVoices = [
-            "Microsoft Katja Online (Natural)",
-            "Microsoft Conrad Online (Natural)",
-            "Microsoft Amala Online (Natural)",
-            "Google Deutsch",
-            "Anna"
-          ];
-          const voices = window.speechSynthesis.getVoices();
-          const germanVoice =
-            preferredVoices.map(name => voices.find(v => v.name.includes(name))).find(Boolean) ||
-            voices.find(v => v.lang === 'de-DE' && (v.name.includes('Natural') || v.name.includes('Online') || v.name.includes('Google'))) ||
-            voices.find(v => v.lang === 'de-DE') ||
-            voices.find(v => v.lang.startsWith('de'));
-
-          if (germanVoice) u.voice = germanVoice;
-          window.speechSynthesis.speak(u);
-        }, 30);
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+        }
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'de-DE';
+        u.rate = rate;
+        const voice = getBestGermanVoice();
+        if (voice) u.voice = voice;
+        window.speechSynthesis.speak(u);
       }
     }
 
@@ -396,10 +403,22 @@
       finishQuestion(isCorrect, q);
     }
 
+ let sharedAudioCtx = null;
+
+    function getAudioCtx() {
+      if (!sharedAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === "suspended") {
+        sharedAudioCtx.resume();
+      }
+      return sharedAudioCtx;
+    }
+
     function playErrorSound() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
+        const ctx = getAudioCtx();
         const now = ctx.currentTime;
 
         const osc = ctx.createOscillator();
