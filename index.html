@@ -32,6 +32,7 @@
       display: flex; justify-content: space-between; align-items: center;
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 16px 20px; margin-bottom: 20px;
+      text-decoration: none; color: inherit;
     }
     .brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 0.5px; }
     .brand span { color: var(--gold); }
@@ -43,6 +44,10 @@
     }
     h1 { font-size: 1.4rem; margin-bottom: 8px; }
     .de { font-family: 'Montserrat', sans-serif; direction: ltr; unicode-bidi: embed; display: inline-block; }
+    .de-example {
+      font-family: 'Montserrat', sans-serif; direction: ltr; unicode-bidi: isolate;
+      text-align: left; display: block; margin-top: 4px; color: var(--muted); font-size: 0.88rem;
+    }
     .phrase-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px; border-bottom: 1px solid var(--border); gap: 10px;
@@ -54,6 +59,13 @@
       cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.85rem;
     }
     .btn-audio:hover { background: var(--gold); color: #0F172A; }
+    .lesson-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; margin-top: 12px; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      text-decoration: none; color: var(--white); transition: 0.2s;
+    }
+    .lesson-item:hover { border-color: var(--gold); background: rgba(255,206,0,0.08); }
     .option-btn, .word-chip {
       width: 100%; text-align: right; background: rgba(255,255,255,0.08);
       border: 1px solid var(--border); color: var(--white);
@@ -72,8 +84,13 @@
       background: var(--gold); color: #0F172A; border: none;
       padding: 12px 24px; border-radius: 12px; font-family: inherit;
       font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 16px; width: 100%;
+      display: inline-block; text-align: center; text-decoration: none;
     }
     .btn-primary:hover { filter: brightness(1.08); }
+    .back-link {
+      display: inline-block; margin-bottom: 14px; color: var(--gold);
+      text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    }
     .explanation {
       margin-top: 14px; padding: 12px 14px; border-radius: 12px;
       background: rgba(255,255,255,0.08); border-right: 4px solid var(--gold);
@@ -87,64 +104,53 @@
 </head>
 <body>
   <div class="container">
-    <div class="header">
+    <a href="./" class="header">
       <div class="brand">Klar<span>Deutsch</span></div>
       <div class="badge" id="level-badge">A1</div>
+    </a>
+
+    <!-- الصفحة الرئيسية: قائمة الدروس -->
+    <div id="home-view" class="card hidden">
+      <h1>📚 دروس KlarDeutsch التفاعلية</h1>
+      <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 10px;">اختر درساً لبدء المراجعة وحل الاختبار التفاعلي:</p>
+      <div id="lessons-list">جاري تحميل قائمة الدروس...</div>
     </div>
 
-    <div class="card">
-      <h1 id="lesson-title">جاري تحميل الدرس...</h1>
-      <details style="margin-top: 12px;" open>
-        <summary>🎧 ملخص سريع للجمل (اضغط للاستماع)</summary>
-        <div id="summary-list" style="margin-top: 10px;"></div>
-      </details>
-    </div>
+    <!-- عرض الدرس والاختبار -->
+    <div id="lesson-view" class="hidden">
+      <a href="./" class="back-link">→ العودة إلى قائمة الدروس</a>
 
-    <div class="card" id="quiz-card">
-      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
-      <div id="question-counter" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 8px;"></div>
-      <h2 id="question-prompt" style="font-size: 1.15rem; margin-bottom: 10px;"></h2>
-      <div id="german-display" style="margin-bottom: 12px;"></div>
-      <div id="interaction-area"></div>
-      <div id="feedback-area"></div>
-      <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">السؤال التالي ←</button>
-    </div>
+      <div class="card">
+        <h1 id="lesson-title">جاري تحميل الدرس...</h1>
+        <details style="margin-top: 12px;" open>
+          <summary>🎧 ملخص سريع للجمل (اضغط للاستماع)</summary>
+          <div id="summary-list" style="margin-top: 10px;"></div>
+        </details>
+      </div>
 
-    <div class="card hidden" id="result-card" style="text-align: center;">
-      <h2 style="font-size: 1.6rem; color: var(--gold);">أحسنت! 🎉</h2>
-      <p id="score-text" style="font-size: 1.2rem; margin: 14px 0;"></p>
-      <button class="btn-primary" onclick="location.reload()">إعادة التمرين ↻</button>
+      <div class="card" id="quiz-card">
+        <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+        <div id="question-counter" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 8px;"></div>
+        <h2 id="question-prompt" style="font-size: 1.15rem; margin-bottom: 10px;"></h2>
+        <div id="german-display" style="margin-bottom: 12px;"></div>
+        <div id="interaction-area"></div>
+        <div id="feedback-area"></div>
+        <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">السؤال التالي ←</button>
+      </div>
+
+      <div class="card hidden" id="result-card" style="text-align: center;">
+        <h2 style="font-size: 1.6rem; color: var(--gold);">أحسنت! 🎉</h2>
+        <p id="score-text" style="font-size: 1.2rem; margin: 14px 0;"></p>
+        <button class="btn-primary" onclick="location.reload()">إعادة التمرين ↻</button>
+        <a href="./" class="option-btn" style="display:block; text-align:center; text-decoration:none; margin-top:10px;">العودة إلى قائمة الدروس</a>
+      </div>
     </div>
   </div>
 
   <script>
-    const DEFAULT_LESSON = {
-      lessonId: "a1-01",
-      title: "الدرس 1: الحروف الألمانية والنطق الصحيح",
-      level: "A1",
-      summaryPhrases: [
-        { de: "Wasser", ar: "ماء (حرف W يُنطق V)", audioUrl: "" },
-        { de: "Vater", ar: "أب (حرف V يُنطق F)", audioUrl: "" },
-        { de: "Zeit", ar: "وقت (حرف Z يُنطق TS)", audioUrl: "" },
-        { de: "Straße", ar: "شارع (حرف ß يُنطق SS)", audioUrl: "" }
-      ],
-      questions: [
-        {
-          type: "mcq",
-          prompt: "كيف يُنطق حرف W في الكلمة الألمانية التالية؟",
-          germanText: "Wasser",
-          audioUrl: "",
-          options: [
-            { text: "مثل حرف V (فاسر)", isCorrect: true },
-            { text: "مثل حرف W الإنجليزي (واسر)", isCorrect: false },
-            { text: "مثل حرف F (فاسر خفيفة)", isCorrect: false }
-          ],
-          explanation: "في اللغة الألمانية، الحرف W يُنطق دائماً مثل صوت V في الإنجليزية."
-        }
-      ]
-    };
+    const GITHUB_REPO = "klardeutschofficial/klardeutsch";
 
-    let LESSON_DATA = DEFAULT_LESSON;
+    let LESSON_DATA = null;
     let currentIdx = 0;
     let score = 0;
     let answered = false;
@@ -178,58 +184,100 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
-    async function loadLesson() {
-      const params = new URLSearchParams(window.location.search);
-      const lessonId = params.get("lesson");
-      if (!lessonId) return DEFAULT_LESSON;
-      try {
-        const res = await fetch(`./lessons/${lessonId}.json`);
-        if (!res.ok) throw new Error();
-        const raw = await res.json();
-        const data = raw.quiz_data || raw;
+    async function loadLessonsList() {
+      const homeView = document.getElementById("home-view");
+      const listEl = document.getElementById("lessons-list");
+      homeView.classList.remove("hidden");
 
-        if (data.quiz && !data.questions) {
-          const vocab = (data.videoScript && data.videoScript.vocabulary) || [];
-          return {
-            lessonId: data.lessonId || lessonId,
-            title: data.title || `الدرس: ${lessonId}`,
-            level: data.level || "A1",
-            summaryPhrases: vocab.map(v => ({
-              de: v.de,
-              ar: `${v.ar}${v.exampleDe ? ` — ${v.exampleDe}` : ""}`,
-              audioUrl: ""
-            })),
-            questions: data.quiz.map(q => ({
-              type: "mcq",
-              prompt: q.question || q.prompt || "",
-              germanText: q.ttsText || q.germanText || "",
-              audioUrl: "",
-              options: (q.options || []).map(opt => ({
-                text: typeof opt === "string" ? opt : opt.text,
-                isCorrect: typeof opt === "string" ? opt === q.answer : !!opt.isCorrect
-              })),
-              explanation: q.explanation || `الإجابة الصحيحة: ${q.answer || ""}`
-            }))
-          };
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/lessons`);
+        if (!res.ok) throw new Error();
+        const files = (await res.json())
+          .filter(f => f.name.endsWith(".json"))
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        if (!files.length) {
+          listEl.innerHTML = `<p style="color: var(--muted);">لا توجد دروس مضافة حالياً.</p>`;
+          return;
         }
 
-        return data;
+        const itemsHtml = await Promise.all(files.map(async f => {
+          const id = f.name.replace(/\.json$/, "");
+          let title = id;
+          let level = "A1";
+          try {
+            const dRes = await fetch(`./lessons/${f.name}`);
+            if (dRes.ok) {
+              const raw = await dRes.json();
+              const data = raw.quiz_data || raw;
+              title = data.title || id;
+              level = data.level || "A1";
+            }
+          } catch {}
+          return `
+            <a class="lesson-item" href="./?lesson=${encodeURIComponent(id)}">
+              <div>
+                <div style="font-weight:700; font-size:1.05rem;">${title}</div>
+                <div style="color:var(--muted); font-size:0.85rem; margin-top:4px;" class="de">${id}</div>
+              </div>
+              <span class="badge">${level}</span>
+            </a>
+          `;
+        }));
+
+        listEl.innerHTML = itemsHtml.join("");
       } catch {
-        return DEFAULT_LESSON;
+        listEl.innerHTML = `<p style="color: var(--muted);">تعذّر تحميل قائمة الدروس تلقائياً. تأكد من الاتصال بالإنترنت.</p>`;
       }
+    }
+
+    async function loadLesson(lessonId) {
+      const res = await fetch(`./lessons/${lessonId}.json`);
+      if (!res.ok) throw new Error("Lesson not found");
+      const raw = await res.json();
+      const data = raw.quiz_data || raw;
+
+      if (data.quiz && !data.questions) {
+        const vocab = (data.videoScript && data.videoScript.vocabulary) || [];
+        return {
+          lessonId: data.lessonId || lessonId,
+          title: data.title || `الدرس: ${lessonId}`,
+          level: data.level || "A1",
+          summaryPhrases: vocab.map(v => ({
+            de: v.de,
+            ar: v.ar || "",
+            exampleDe: v.exampleDe || "",
+            audioUrl: ""
+          })),
+          questions: data.quiz.map(q => ({
+            type: "mcq",
+            prompt: q.question || q.prompt || "",
+            germanText: q.ttsText || q.germanText || "",
+            audioUrl: "",
+            options: (q.options || []).map(opt => ({
+              text: typeof opt === "string" ? opt : opt.text,
+              isCorrect: typeof opt === "string" ? opt === q.answer : !!opt.isCorrect
+            })),
+            explanation: q.explanation || `الإجابة الصحيحة: ${q.answer || ""}`
+          }))
+        };
+      }
+      return data;
     }
 
     function initQuiz(data) {
       LESSON_DATA = data;
+      document.getElementById("lesson-view").classList.remove("hidden");
       document.getElementById("lesson-title").textContent = data.title;
       document.getElementById("level-badge").textContent = data.level || "A1";
 
       const summaryList = document.getElementById("summary-list");
       summaryList.innerHTML = (data.summaryPhrases || []).map(p => `
         <div class="phrase-row">
-          <div>
+          <div style="flex: 1;">
             <strong class="de" style="font-size:1.05rem;">${p.de}</strong>
             <div style="color:var(--muted); font-size:0.9rem;">${p.ar}</div>
+            ${p.exampleDe ? `<span class="de-example">${p.exampleDe}</span>` : ""}
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn-audio" onclick="speakGerman('${p.de.replace(/'/g, "\\'")}', '${p.audioUrl || ""}', 1)">🔊</button>
@@ -348,8 +396,18 @@
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
-      const data = await loadLesson();
-      initQuiz(data);
+      const params = new URLSearchParams(window.location.search);
+      const lessonId = params.get("lesson");
+      if (!lessonId) {
+        loadLessonsList();
+        return;
+      }
+      try {
+        const data = await loadLesson(lessonId);
+        initQuiz(data);
+      } catch {
+        loadLessonsList();
+      }
     });
   </script>
 </body>
