@@ -1,0 +1,85 @@
+{
+  "lessonId": "a1-03",
+  "level": "A1",
+  "title": "الأرقام من 0 إلى 100 | Zahlen von 0 bis 100",
+  "videoScript": {
+    "intro": "Hallo!مرحباً بكم في قناة KlarDeutsch. اليوم سنتعلم كيف نعد بالألمانية من 0 إلى 100 بطريقة سهلة وسريعة.",
+    "vocabulary": [
+      {
+        "de": "null",
+        "ar": "صفر",
+        "exampleDe": "Die Note ist null.",
+        "exampleAr": "التقدير هو صفر."
+      },
+      {
+        "de": "zehn",
+        "ar": "عشرة",
+        "exampleDe": "Ich habe zehn Euro.",
+        "exampleAr": "أنا أملك عشرة يورو."
+      },
+      {
+        "de": "elf",
+        "ar": "أحد عشر",
+        "exampleDe": "Er ist elf Jahre alt.",
+        "exampleAr": "عمره أحد عشر عاماً."
+      },
+      {
+        "de": "zwanzig",
+        "ar": "عشرون",
+        "exampleDe": "Heute ist der zwanzigste.",
+        "exampleAr": "اليوم هو العشرون."
+      },
+      {
+        "de": "hundert",
+        "ar": "مائة",
+        "exampleDe": "Das kostet hundert Euro.",
+        "exampleAr": "هذا يكلف مائة يورو."
+      }
+    ],
+    "outro": "أحسنتم! الآن اختبروا معلوماتكم عبر حل الاختبار التفاعلي أدناه في الموقع."
+  },
+  "quiz": [
+    {
+      "type": "multiple_choice",
+      "question": "ما هو ترجمة الرقم 10 باللغة الألمانية؟",
+      "ttsText": "zehn",
+      "options": ["neun", "zehn", "elf"],
+      "answer": "zehn"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "اختر الرقم الصحيح لـ 'fünfzig':",
+      "ttsText": "fünfzig",
+      "options": ["15", "50", "55"],
+      "answer": "50"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "كيف تُكتب كلمة 'مائة' باللغة الألمانية؟",
+      "ttsText": "hundert",
+      "options": ["hundert", "tausend", "null"],
+      "answer": "hundert"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ما هو الرقم الذي يلي 10 مباشرة؟",
+      "ttsText": "elf",
+      "options": ["zehn", "elf", "zwölf"],
+      "answer": "elf"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "كيف نقول الرقم 20 بالألمانية؟",
+      "ttsText": "zwanzig",
+      "options": ["zwei", "zwölf", "zwanzig"],
+      "answer": "zwanzig"
+    }
+  ],
+  "shortsScript": {
+    "title": "تعلم الأرقام بالألمانية Zahlen من 0 إلى 100",
+    "hook": "هل تبدو الأرقام الألمانية صعبة؟ تعال نعد معاً من 0 إلى 100 في دقيقة واحدة!",
+    "script": "مرحباً بكم في KlarDeutsch! الأرقام الألمانية تبدو معكوسة أحياناً، لكنها سهلة جداً. نبدأ بـ null وتعني صفر، ثم zehn وهي عشرة. أما خمسون فهي fünfzig. و zur آخر المطاف hundert وتعني مائة! تابع القناة للمزيد من أسرار الألمانية.",
+    "description": "تعلم الأرقام الألمانية من 0 إلى 100 بسهولة وسرعة مع قناة KlarDeutsch. جرب الاختبار التفاعلي هنا: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-03",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
