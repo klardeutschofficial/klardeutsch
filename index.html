@@ -374,12 +374,34 @@
       finishQuestion(isCorrect, q);
     }
 
+   function playErrorSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(180, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch {}
+    }
+
     function finishQuestion(isCorrect, q) {
       answered = true;
-      if (isCorrect) score++;
+      if (isCorrect) {
+        score++;
+        if (q.germanText) speakGerman(q.germanText, q.audioUrl || "", 1);
+      } else {
+        playErrorSound();
+      }
       const fb = document.getElementById("feedback-area");
       fb.innerHTML = `<div class="explanation"><strong>${isCorrect ? "✅ إجابة صحيحة!" : "❌ إجابة غير صحيحة."}</strong><br>${q.explanation}</div>`;
-      if (isCorrect && q.germanText) speakGerman(q.germanText, q.audioUrl || "", 1);
       document.getElementById("next-btn").classList.remove("hidden");
     }
 
