@@ -213,8 +213,6 @@
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
-      
-   
 
     async function loadLesson() {
       const params = new URLSearchParams(window.location.search);
