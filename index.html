@@ -289,7 +289,7 @@
       renderQuestion();
     }
 
-    function renderQuestion() {
+   function renderQuestion() {
       answered = false;
       const q = LESSON_DATA.questions[currentIdx];
       document.getElementById("question-counter").textContent = `السؤال ${currentIdx + 1} من ${LESSON_DATA.questions.length}`;
@@ -307,66 +307,6 @@
       } else {
         deDisplay.innerHTML = "";
       }
-
-      const area = document.getElementById("interaction-area");
-      area.innerHTML = "";
-
-      if (q.type === "mcq") {
-        q.options.forEach(opt => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn";
-          btn.textContent = opt.text;
-          btn.onclick = () => checkMcq(btn, opt.isCorrect, q);
-          area.appendChild(btn);
-        });
-      } else if (q.type === "fill") {
-        area.innerHTML = `<div class="de" style="font-size:1.2rem; margin-bottom:12px;">${q.sentenceBefore} <strong style="color:var(--gold)">______</strong> ${q.sentenceAfter}</div>`;
-        q.options.forEach(opt => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn de";
-          btn.textContent = opt;
-          btn.onclick = () => checkMcq(btn, opt === q.correctAnswer, q);
-          area.appendChild(btn);
-        });
-      } else if (q.type === "order") {
-        let selected = [];
-        const answerBox = document.createElement("div");
-        answerBox.className = "answer-box";
-        const wordBank = document.createElement("div");
-        wordBank.className = "word-bank";
-
-        q.words.forEach(w => {
-          const chip = document.createElement("button");
-          chip.className = "word-chip";
-          chip.textContent = w;
-          chip.onclick = () => {
-            if (answered) return;
-            if (selected.includes(w)) {
-              selected = selected.filter(x => x !== w);
-              wordBank.appendChild(chip);
-            } else {
-              selected.push(w);
-              answerBox.appendChild(chip);
-            }
-          };
-          wordBank.appendChild(chip);
-        });
-
-        const checkBtn = document.createElement("button");
-        checkBtn.className = "btn-primary";
-        checkBtn.textContent = "تحقق من الإجابة";
-        checkBtn.onclick = () => {
-          if (answered) return;
-          const isCorrect = JSON.stringify(selected) === JSON.stringify(q.correctOrder);
-          finishQuestion(isCorrect, q);
-          checkBtn.classList.add("hidden");
-        };
-
-        area.appendChild(answerBox);
-        area.appendChild(wordBank);
-        area.appendChild(checkBtn);
-      }
-    }
 
     function checkMcq(btn, isCorrect, q) {
       if (answered) return;
