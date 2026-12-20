@@ -172,10 +172,21 @@
           const u = new SpeechSynthesisUtterance(text);
           u.lang = 'de-DE';
           u.rate = rate;
+
+          const preferredVoices = [
+            "Microsoft Katja Online (Natural)",
+            "Microsoft Conrad Online (Natural)",
+            "Microsoft Amala Online (Natural)",
+            "Google Deutsch",
+            "Anna"
+          ];
           const voices = window.speechSynthesis.getVoices();
           const germanVoice =
-            voices.find(v => v.lang === 'de-DE' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Online'))) ||
+            preferredVoices.map(name => voices.find(v => v.name.includes(name))).find(Boolean) ||
+            voices.find(v => v.lang === 'de-DE' && (v.name.includes('Natural') || v.name.includes('Online') || v.name.includes('Google'))) ||
+            voices.find(v => v.lang === 'de-DE') ||
             voices.find(v => v.lang.startsWith('de'));
+
           if (germanVoice) u.voice = germanVoice;
           window.speechSynthesis.speak(u);
         }, 30);
