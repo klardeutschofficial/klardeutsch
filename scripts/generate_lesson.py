@@ -1,3 +1,4 @@
+```python
 import json
 import os
 import re
@@ -18,15 +19,15 @@ SCOPES = [
 
 
 def get_sheet():
-  creds = Credentials.from_service_account_info(
-      GOOGLE_CREDENTIALS, scopes=SCOPES
-  )
-  client = gspread.authorize(creds)
-  return client.open_by_key(SPREADSHEET_ID).sheet1
+    creds = Credentials.from_service_account_info(
+        GOOGLE_CREDENTIALS, scopes=SCOPES
+    )
+    client = gspread.authorize(creds)
+    return client.open_by_key(SPREADSHEET_ID).sheet1
 
 
 def call_gemini(lesson_id: str, level: str, topic: str) -> dict:
-  prompt = f"""You are an expert German teacher for the "KlarDeutsch" YouTube channel.
+    prompt = f"""You are an expert German teacher for the "KlarDeutsch" YouTube channel.
 Create a {level} German lesson and interactive quiz for the following curriculum item:
 - lessonId: "{lesson_id}"
 - level: "{level}"
@@ -66,70 +67,68 @@ Return ONLY a valid JSON object (no markdown fences, no extra text) with this ex
 
 Include 6 vocabulary items and 5 quiz questions."""
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-payload = json.dumps(
-      {
-          "contents": [{"parts": [{"text": prompt}]}],
-          "generationConfig": {"responseMimeType": "application/json"},
-      }
-  ).encode("utf-8")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }).encode("utf-8")
 
-  req = urllib.request.Request(
-      url,
-      data=payload,
-      headers={"Content-Type": "application/json"},
-      method="POST",
-  )
-  with urllib.request.urlopen(req, timeout=60) as resp:
-    data = json.loads(resp.read().decode("utf-8"))
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
 
-  raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-  cleaned = re.sub(r"```json|```", "", raw_text).strip()
-  return json.loads(cleaned)
+    raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+    cleaned = re.sub(r"```json|```", "", raw_text).strip()
+    return json.loads(cleaned)
 
 
 def main():
-  sheet = get_sheet()
-  rows = sheet.get_all_records()
+    sheet = get_sheet()
+    rows = sheet.get_all_records()
 
-  target_row_index = None
-  target_record = None
-  for idx, row in enumerate(rows, start=2):
-    if str(row.get("status", "")).strip().lower() == "pending":
-      target_row_index = idx
-      target_record = row
-      break
+    target_row_index = None
+    target_record = None
+    for idx, row in enumerate(rows, start=2):
+        if str(row.get("status", "")).strip().lower() == "pending":
+            target_row_index = idx
+            target_record = row
+            break
 
-  if not target_record:
-    print("No pending lessons found.")
-    return
+    if not target_record:
+        print("No pending lessons found.")
+        return
 
-  lesson_id = str(target_record["lessonId"]).strip()
-  level = str(target_record["level"]).strip()
-  topic = str(target_record["topic"]).strip()
-  print(f"Generating lesson: {lesson_id} ({topic})")
+    lesson_id = str(target_record["lessonId"]).strip()
+    level = str(target_record["level"]).strip()
+    topic = str(target_record["topic"]).strip()
+    print(f"Generating lesson: {lesson_id} ({topic})")
 
-  lesson_data = call_gemini(lesson_id, level, topic)
+    lesson_data = call_gemini(lesson_id, level, topic)
 
-  lessons_dir = Path("lessons")
-  lessons_dir.mkdir(exist_ok=True)
-  output_file = lessons_dir / f"{lesson_id}.json"
-  output_file.write_text(
-      json.dumps(lesson_data, ensure_ascii=False, indent=2), encoding="utf-8"
-  )
+    lessons_dir = Path("lessons")
+    lessons_dir.mkdir(exist_ok=True)
+    output_file = lessons_dir / f"{lesson_id}.json"
+    output_file.write_text(
+        json.dumps(lesson_data, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
-  shorts = lesson_data.get("shortsScript", {})
-  shorts_text = (
-      f"العنوان: {shorts.get('title', '')}\n\n"
-      f"الخطّاف: {shorts.get('hook', '')}\n\n"
-      f"السكربت:\n{shorts.get('script', '')}\n\n"
-      f"الوصف:\n{shorts.get('description', '')}\n{shorts.get('hashtags', '')}"
-  )
+    shorts = lesson_data.get("shortsScript", {})
+    shorts_text = (
+        f"العنوان: {shorts.get('title', '')}\n\n"
+        f"الخطّاف: {shorts.get('hook', '')}\n\n"
+        f"السكربت:\n{shorts.get('script', '')}\n\n"
+        f"الوصف:\n{shorts.get('description', '')}\n{shorts.get('hashtags', '')}"
+    )
 
-  sheet.update_cell(target_row_index, 4, "done")
-  sheet.update_cell(target_row_index, 6, shorts_text)
-  print(f"Saved {output_file} and updated row {target_row_index} to done.")
+    sheet.update_cell(target_row_index, 4, "done")
+    sheet.update_cell(target_row_index, 6, shorts_text)
+    print(f"Saved {output_file} and updated row {target_row_index} to done.")
 
 
 if __name__ == "__main__":
-  main()
+    main()
