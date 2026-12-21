@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-05",
+  "level": "A1",
+  "title": "العائلة والأصدقاء | Familie und Freunde",
+  "videoScript": {
+    "intro": "أهلاً بكم في قناة KlarDeutsch! أنا سعيد جداً بوجودكم معنا اليوم. في هذا الدرس الجديد لمستوى A1، سنتعلم معاً كيفية التحدث عن عائلتنا وأصدقائنا باللغة الألمانية بطريقة بسيطة وسهلة. هل أنت مستعد؟ هيا نبدأ!"
+  },
+  "vocabulary": [
+    {
+      "de": "die Familie",
+      "ar": "العائلة",
+      "exampleDe": "Meine Familie ist groß.",
+      "exampleAr": "عائلتي كبيرة."
+    },
+    {
+      "de": "der Vater",
+      "ar": "الأب",
+      "exampleDe": "Mein Vater heißt Hans.",
+      "exampleAr": "أبي اسمه هانس."
+    },
+    {
+      "de": "die Mutter",
+      "ar": "الأم",
+      "exampleDe": "Meine Mutter kocht gern.",
+      "exampleAr": "أمي تحب الطبخ."
+    },
+    {
+      "de": "der Bruder",
+      "ar": "الأخ",
+      "exampleDe": "Ich habe einen Bruder.",
+      "exampleAr": "لدي أخ."
+    },
+    {
+      "de": "die Schwester",
+      "ar": "الأخت",
+      "exampleDe": "Meine Schwester ist klein.",
+      "exampleAr": "أختي صغيرة."
+    },
+    {
+      "de": "der Freund",
+      "ar": "الصديق",
+      "exampleDe": "Er ist mein bester Freund.",
+      "exampleAr": "إنه صديقي المفضّل."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ماذا تعني كلمة \"die Mutter\" باللغة العربية؟",
+      "options": [
+        "الأب",
+        "الأم",
+        "الأخت",
+        "الصديق"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "اختر الترجمة الصحيحة لكلمة \"الأخ\" بالألمانية:",
+      "options": [
+        "die Schwester",
+        "der Vater",
+        "der Bruder",
+        "die Familie"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "ما هو المعنى الصحيح لكلمة \"der Freund\"؟",
+      "options": [
+        "الصديق",
+        "العائلة",
+        "الأم",
+        "الأخت"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "كيف نقول \"عائلتي كبيرة\" باللغة الألمانية؟",
+      "options": [
+        "Meine Mutter ist groß",
+        "Meine Familie ist groß",
+        "Mein Vater ist groß",
+        "Mein Bruder ist groß"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ما هي أداة التعريف الصحيحة لكلمة \"Vater\" (أب)؟",
+      "options": [
+        "das",
+        "die",
+        "der",
+        "den"
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "shortsScript": {
+    "title": "تعلم أفراد العائلة بالألمانية 🇩🇪",
+    "hook": "كيف تقول أمي وأبي باللغة الألمانية بطريقة صحيحة؟",
+    "script": "أهلاً بك! هل تعرف كيف تقول أفراد العائلة بالألمانية؟ دعنا نتعلمها في 30 ثانية! الأب يعني der Vater، والأم تعني die Mutter. أما الأخ فهو der Bruder، والأخت هي die Schwester. ولا تنسَ الصديق der Freund! تابع قناة KlarDeutsch للمزيد من الدروس السهلة والسريعة، واختبر معلوماتك عبر الرابط في الوصف!",
+    "description": "تعلم كيفية التحدث عن عائلتك وأصدقائك باللغة الألمانية لمستوى المبتدئين A1. جرب الاختبار التفاعلي المجاني الآن: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-05",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
