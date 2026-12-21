@@ -1,0 +1,43 @@
+name: Generate Daily KlarDeutsch Lesson
+
+on:
+  schedule:
+    - cron: '0 8 * * *' # كل يوم الساعة 9:00 صباحاً بتوقيت ألمانيا (شتاءً)
+  workflow_dispatch: # يسمح لك بتشغيله يدوياً بأي وقت بضغطة زر
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install gspread google-auth
+
+      - name: Run lesson generator
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+        run: python scripts/generate_lesson.py
+
+      - name: Commit and push new lesson
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "klardeutsch-bot"
+            git config user.email "bot@klardeutsch.local"
+            git add lessons/
+            git commit -m "Add daily lesson automatically"
+            git push
+          else
+            echo "No new lesson to commit."
+          fi
