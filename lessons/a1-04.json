@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-04",
+  "level": "A1",
+  "title": "أيام الأسبوع والوقت | Wochentage & Uhrzeit",
+  "videoScript": {
+    "intro": "أهلاً بك في قناة KlarDeutsch! مرحباً بكم جميعاً. اليوم سنتعلم كيف نقول أيام الأسبوع والوقت باللغة الألمانية بطريقة سهلة وممتازة للمبتدئين. Herzlich willkommen!",
+    "vocabulary": [
+      {
+        "de": "der Montag",
+        "ar": "يوم الإثنين",
+        "exampleDe": "Am Montag habe ich einen Kurs.",
+        "exampleAr": "في يوم الإثنين لدي درس."
+      },
+      {
+        "de": "das Wochenende",
+        "ar": "عطلة نهاية الأسبوع",
+        "exampleDe": "Ich liebe das Wochenende.",
+        "exampleAr": "أنا أحب عطلة نهاية الأسبوع."
+      },
+      {
+        "de": "Wie spät ist es?",
+        "ar": "كم الساعة؟",
+        "exampleDe": "Entschuldigung, wie spät ist es?",
+        "exampleAr": "عذراً، كم الساعة؟"
+      },
+      {
+        "de": "die Uhr",
+        "ar": "الساعة",
+        "exampleDe": "Es ist drei Uhr.",
+        "exampleAr": "إنها الساعة الثالثة."
+      },
+      {
+        "de": "heute",
+        "ar": "اليوم",
+        "exampleDe": "Heute ist Dienstag.",
+        "exampleAr": "اليوم هو الثلاثاء."
+      }
+    ],
+    "outro": "رائع! الآن بعد أن تعلمت أيام الأسبوع والوقت، اختبر معلوماتك في الكويز التفاعلي أسفل الفيديو على موقع KlarDeutsch ولا تنسَ الإعجاب والاشتراك!"
+  },
+  "quiz": [
+    {
+      "type": "multiple_choice",
+      "question": "ما معنى كلمة (der Montag) باللغة العربية؟",
+      "ttsText": "der Montag",
+      "options": [
+        "يوم الإثنين",
+        "يوم الثلاثاء",
+        "عطلة نهاية الأسبوع"
+      ],
+      "answer": "يوم الإثنين"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "كيف تسأل عن الوقت بالألمانية؟",
+      "ttsText": "Wie spät ist es?",
+      "options": [
+        "Wer bist du?",
+        "Wie spät ist es?",
+        "Woher kommst du?"
+      ],
+      "answer": "Wie spät ist es?"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ماذا تعني كلمة (heute)؟",
+      "ttsText": "heute",
+      "options": [
+        "أمس",
+        "اليوم",
+        "غداً"
+      ],
+      "answer": "اليوم"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "اختر المعنى الصحيح لكلمة (das Wochenende):",
+      "ttsText": "das Wochenende",
+      "options": [
+        "منتصف الأسبوع",
+        "عطلة نهاية الأسبوع",
+        "يوم العمل"
+      ],
+      "answer": "عطلة نهاية الأسبوع"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "كيف نقول (الساعة الثالثة) بالألمانية؟",
+      "ttsText": "Es ist drei Uhr.",
+      "options": [
+        "Es ist drei Uhr.",
+        "Es ist Montag.",
+        "Heute ist Dienstag."
+      ],
+      "answer": "Es ist drei Uhr."
+    }
+  ],
+  "shortsScript": {
+    "title": "تعلم أيام الأسبوع بالألمانية Wochentage",
+    "hook": "كيف تقول أيام الأسبوع والساعة باللغة الألمانية في أقل من دقيقة؟",
+    "script": "مرحباً بكم في KlarDeutsch! اليوم سنتعلم أهم كلمتين للوقت: der Montag يعني الإثنين، وdas Wochenende تعني عطلة نهاية الأسبوع. ولتسأل عن الوقت تقول: Wie spät ist es؟ وللإجابة: Es ist drei Uhr. لا تنسَ حل الاختبار التفاعلي في الرابط أدناه!",
+    "description": "تعلم أيام الأسبوع والوقت باللغة الألمانية بطريقة سريعة وممتعة مع قناة KlarDeutsch. جرب الاختبار التفاعلي الآن: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-04",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
