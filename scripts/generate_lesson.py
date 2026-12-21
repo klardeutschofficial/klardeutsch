@@ -67,7 +67,7 @@ Return ONLY a valid JSON object (no markdown fences, no extra text) with this ex
 Include 6 vocabulary items and 5 quiz questions."""
 
 url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-  payload = json.dumps(
+payload = json.dumps(
       {
           "contents": [{"parts": [{"text": prompt}]}],
           "generationConfig": {"responseMimeType": "application/json"},
