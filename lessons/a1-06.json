@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-06",
+  "level": "A1",
+  "title": "في المطعم والطلب | Im Restaurant und Bestellen",
+  "videoScript": {
+    "intro": "أهلاً بك عزيزي المتعلم في قناة KlarDeutsch! اليوم سنتعلم معاً كيف نطلب الطعام والشراب في المطعم الألماني بكل بثقة وسهولة."
+  },
+  "vocabulary": [
+    {
+      "de": "die Speisekarte",
+      "ar": "قائمة الطعام",
+      "exampleDe": "Bring mir bitte die Speisekarte.",
+      "exampleAr": "أحضِ لي قائمة الطعام من فضلك."
+    },
+    {
+      "de": "Ich hätte gern...",
+      "ar": "أود الحصول على...",
+      "exampleDe": "Ich hätte gern eine Pizza.",
+      "exampleAr": "أود الحصول على بيتزا."
+    },
+    {
+      "de": "das Wasser",
+      "ar": "الماء",
+      "exampleDe": "Ein Glas Wasser, bitte.",
+      "exampleAr": "كوب من الماء من فضلك."
+    },
+    {
+      "de": "der Kaffee",
+      "ar": "القهوة",
+      "exampleDe": "Trinkst du gern Kaffee?",
+      "exampleAr": "هل تشرب القهوة برغبة؟"
+    },
+    {
+      "de": "die Rechnung, bitte",
+      "ar": "الحساب من فضلك",
+      "exampleDe": "Die Rechnung, bitte! Wir möchten bezahlen.",
+      "exampleAr": "الحساب من فضلك! نود الدفع."
+    },
+    {
+      "de": "lecker",
+      "ar": "لذيذ",
+      "exampleDe": "Das Essen ist sehr lecker.",
+      "exampleAr": "الطعام لذيذ جداً."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ماذا تعني كلمة (die Speisekarte) بالعربية؟",
+      "options": [
+        "الحساب",
+        "قائمة الطعام",
+        "الماء",
+        "القهوة"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "كيف تطلب كوباً من الماء بالألمانية؟",
+      "options": [
+        "Ich hätte gern Kaffee",
+        "Ein Glas Wasser, bitte",
+        "Die Rechnung, bitte",
+        "Das ist lecker"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ما هي الجملة المناسبة عندما تريد دفع الحساب في المطعم؟",
+      "options": [
+        "Die Rechnung, bitte",
+        "Die Speisekarte, bitte",
+        "Guten Morgen",
+        "Auf Wiedersehen"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ما معنى كلمة (lecker)؟",
+      "options": [
+        "بارد",
+        "حار",
+        "لذيذ",
+        "طويل"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "اختر العبارة الصحيحة لطلب شيء ما بأدب:",
+      "options": [
+        "Ich habe",
+        "Ich hätte gern...",
+        "Du bist",
+        "Wir gehen"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "shortsScript": {
+    "title": "اطلب طعامك بالألمانية بكل سهولة 🍔",
+    "hook": "هل تستطيع طلب الطعام في ألمانيا دون خوف؟ تعلم معنا الآن!",
+    "script": "مرحباً بكم في KlarDeutsch! اليوم في المطعم. لطلب قائمة الطعام تقول: (die Speisekarte). وإذا أردت أن تطلب شيئاً تقول: (Ich hätte gern...) مثل (Ich hätte gern Wasser). ولطلب الحساب تقول: (Die Rechnung, bitte). لا تنسَ التدرب على هذه الجمل!",
+    "description": "تعلم كيفية طلب الطعام والشراب في المطعم بالألمانية بطريقة سهلة وسريعة مع KlarDeutsch. اختبر معلوماتك الآن على موقعنا: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-06",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
