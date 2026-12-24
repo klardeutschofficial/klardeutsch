@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-07",
+  "level": "A1",
+  "title": "المواصلات والاتجاهات | Verkehr und Richtung",
+  "videoScript": {
+    "intro": "أهلاً بك في درس جديد على قناة KlarDeutsch! اليوم سنتعلم معاً كيف نسأل عن الاتجاهات ونتحدث عن وسائل المواصلات باللغة الألمانية بطريقة سهلة وممتعة."
+  },
+  "vocabulary": [
+    {
+      "de": "der Bus",
+      "ar": "الحافلة / الأتوبيس",
+      "exampleDe": "Der Bus fährt nach Berlin.",
+      "exampleAr": "الحافلة متجهة إلى برلين."
+    },
+    {
+      "de": "der Bahnhof",
+      "ar": "محطة القطار",
+      "exampleDe": "Wo ist der Bahnhof?",
+      "exampleAr": "أين محطة القطار؟"
+    },
+    {
+      "de": "links",
+      "ar": "يسار",
+      "exampleDe": "Gehen Sie links.",
+      "exampleAr": "اذهب إلى اليسار."
+    },
+    {
+      "de": "rechts",
+      "ar": "يمين",
+      "exampleDe": "Die Post ist rechts.",
+      "exampleAr": "مكتب البريد على اليمين."
+    },
+    {
+      "de": "geradeaus",
+      "ar": "إلى الأمام مباشرة",
+      "exampleDe": "Gehen Sie geradeaus.",
+      "exampleAr": "استمر في السير إلى الأمام مباشرة."
+    },
+    {
+      "de": "das Auto",
+      "ar": "السيارة",
+      "exampleDe": "Ich fahre mit dem Auto.",
+      "exampleAr": "أنا أسافر بالسيارة."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ما معنى كلمة (der Bahnhof) باللغة العربية؟",
+      "options": [
+        "الحافلة",
+        "محطة القطار",
+        "السيارة",
+        "الشارع"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "كيف تقول (يمين) باللغة الألمانية؟",
+      "options": [
+        "links",
+        "rechts",
+        "geradeaus",
+        "oben"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ما هي الترجمة الصحيحة لكلمة (der Bus)؟",
+      "options": [
+        "القطار",
+        "الدراجة",
+        "الحافلة",
+        "الطائرة"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "ماذا تعني كلمة (geradeaus)؟",
+      "options": [
+        "إلى الأمام مباشرة",
+        "إلى الخلف",
+        "على اليسار",
+        "تحت الجسر"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "اختر المعنى الصحيح لكلمة (links):",
+      "options": [
+        "يمين",
+        "يسار",
+        "خلف",
+        "قريب"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "shortsScript": {
+    "title": "تعلم اتجاهات الألمانية في ثوانٍ! 🇩🇪",
+    "hook": "كيف تدل شخصاً على الطريق بالألمانية؟ لا تضيع بعد اليوم!",
+    "script": "أهلاً بك في فيديو جديد من KlarDeutsch! هل تضيع في شوارع ألمانيا؟ تعال نتعلم الاتجاهات بسرعة. إذا اردت أن تقول يمين تقول: Rechts. وإذا اردت أن تقول يسار تقول: Links. وإذا طلبت منه الاستمرار للأمام تقول: Geradeaus. شارك الفيديو مع صديق يسافر إلى ألمانيا قريباً!",
+    "description": "تعلم أهم مفردات المواصلات والاتجاهات باللغة الألمانية بطريقة مبسطة لمستوى A1. جرب الاختبار التفاعلي الآن على موقعنا: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-07",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
