@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-08",
+  "level": "A1",
+  "title": "السكن والأثاث | Wohnen und Möbel",
+  "videoScript": {
+    "intro": "أهلاً بك في درس جديد من قناة KlarDeutsch! اليوم سنتعلم معاً المفردات الأساسية حول السكن والأثاث باللغة الألمانية، لكي تتمكن من وصف منزلك بكل سهولة."
+  },
+  "vocabulary": [
+    {
+      "de": "das Haus",
+      "ar": "المنزل",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleAr": "المنزل كبير."
+    },
+    {
+      "de": "die Wohnung",
+      "ar": "الشقة",
+      "exampleDe": "Ich suche eine Wohnung.",
+      "exampleAr": "أنا أبحث عن شقة."
+    },
+    {
+      "de": "das Zimmer",
+      "ar": "الغرفة",
+      "exampleDe": "Das Zimmer hat ein Fenster.",
+      "exampleAr": "الغرفة بها نافذة."
+    },
+    {
+      "de": "der Tisch",
+      "ar": "الطاولة",
+      "exampleDe": "Der Tisch ist aus Holz.",
+      "exampleAr": "الطاولة مصنوعة من الخشب."
+    },
+    {
+      "de": "der Stuhl",
+      "ar": "الكرسي",
+      "exampleDe": "Der Stuhl ist bequem.",
+      "exampleAr": "الكرسي مريح."
+    },
+    {
+      "de": "das Bett",
+      "ar": "السرير",
+      "exampleDe": "Das Bett steht im Schlafzimmer.",
+      "exampleAr": "السرير موجود في غرفة النوم."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ما هو المعنى الصحيح لكلمة (Das Haus)؟",
+      "options": [
+        "الشقة",
+        "المنزل",
+        "الطاولة",
+        "الكرسي"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "كيف نقول (شقة) باللغة الألمانية؟",
+      "options": [
+        "die Wohnung",
+        "das Bett",
+        "der Stuhl",
+        "das Zimmer"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "اختر الأداة الصحيحة لكلمة Tisch (طاولة):",
+      "options": [
+        "das",
+        "die",
+        "der",
+        "den"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "ماذا تعني كلمة (Das Bett)؟",
+      "options": [
+        "السرير",
+        "النافذة",
+        "الغرفة",
+        "الباب"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ما هي الكلمة الألمانية التي تعني (كرسي)؟",
+      "options": [
+        "der Tisch",
+        "der Stuhl",
+        "das Haus",
+        "die Wohnung"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "shortsScript": {
+    "title": "تعلم الأثاث بالألمانية في دقيقة!",
+    "hook": "هل تعرف كيف تقول سرير وطاولة بالألمانية؟",
+    "script": "أهلاً بك! في دقيقة واحدة سنتعلم أهم مفردات المنزل. المنزل يعني Das Haus، والشقة Die Wohnung. أما الطاولة فهي Der Tisch، والكرسي Der Stuhl، وأخيراً السرير Das Bett. لا تنسَ زيارة موقعنا التفاعلي للمزيد من التمارين!",
+    "description": "تعلم مفردات السكن والأثاث باللغة الألمانية بطريقة سهلة وسريعة مع قناة KlarDeutsch. جرب الاختبار التفاعلي الآن: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-08",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
