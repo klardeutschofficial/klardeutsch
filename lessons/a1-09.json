@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-09",
+  "level": "A1",
+  "title": "الروتين اليومي والأفعال المنفصلة | Der tägliche Ablauf & trennbare Verben",
+  "videoScript": {
+    "intro": "أهلاً بكُم جميعاً في قناة KlarDeutsch! أنا سعيد جداً بوجودكم معنا اليوم. في هذا الدرس الجديد، سنتعلم كيف نتحدث عن روتيننا اليومي باللغة الألمانية، وسنكتشف قاعدة مهمة جداً وممتعة، وهي الأفعال المنفصلة (trennbare Verben). هيا بنا نبدأ!"
+  },
+  "vocabulary": [
+    {
+      "de": "aufstehen",
+      "ar": "الاستيقاظ من النوم",
+      "exampleDe": "Ich stehe jeden Tag um 7 Uhr auf.",
+      "exampleAr": "أنا أستيقظ كل يوم في الساعة السابعة."
+    },
+    {
+      "de": "einkaufen",
+      "ar": "التسوق",
+      "exampleDe": "Am Nachmittag kaufe ich im Supermarkt ein.",
+      "exampleAr": "بعد الظهر أتسوّق في السوبرماركت."
+    },
+    {
+      "de": "fernsehen",
+      "ar": "مشاهدة التلفاز",
+      "exampleDe": "Abends sehe ich gerne fern.",
+      "exampleAr": "في المساء أحب مشاهدة التلفاز."
+    },
+    {
+      "de": "anrufen",
+      "ar": "الاتصال هاتفيّاً",
+      "exampleDe": "Ich rufe meine Mutter an.",
+      "exampleAr": "أنا أتصل بوالدتي."
+    },
+    {
+      "de": "aufräumen",
+      "ar": "ترتيب / تنظيف",
+      "exampleDe": "Samstagsräume ich mein Zimmer auf.",
+      "exampleAr": "أيام السبت أرتب غرفتي."
+    },
+    {
+      "de": "pünktlich",
+      "ar": "في الموعد / دقيق في مواعيده",
+      "exampleDe": "Der Zug kommt pünktlich an.",
+      "exampleAr": "القطار يصل في الموعد المحدد."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ما هو التصريف الصحيح للفعل aufstehen مع الضمير ich؟",
+      "options": [
+        "aufstehe ich",
+        "ich aufstehe",
+        "ich stehe auf",
+        "stehe ich auf"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "أين يقع الجزء المنفصل من الفعل في الجملة الخبرية البسيطة؟",
+      "options": [
+        "في بداية الجملة",
+        "في نهاية الجملة تماماً",
+        "بعد الفاعل مباشرة",
+        "قبل الفعل المساعد"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "اختر الجملة الألمانية الصحيحة لمعنى: (أنا أتصل بصديقي):",
+      "options": [
+        "Ich anrufe meinen Freund.",
+        "Ich rufe meinen Freund an.",
+        "Ich einen Freund anrufe.",
+        "Rufe ich meinen Freund an."
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ما معنى الفعل المنفصل (einkaufen)؟",
+      "options": [
+        "يشتري / يتسوق",
+        "ينام",
+        "يطبخ",
+        "يستحم"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "كيف نقول: (في المساء أشاهد التلفاز) بالألمانية؟",
+      "options": [
+        "Abends sehe fern ich.",
+        "Fern sehe ich abends.",
+        "Abends ich sehe fern.",
+        "Abends sehe ich fern."
+      ],
+      "answerIndex": 3
+    }
+  ],
+  "shortsScript": {
+    "title": "سحر الأفعال المنفصلة في الألمانية! ✨",
+    "hook": "هل تعلم أين يذهب الجزء الأخير من هذه الأفعال في الجملة الألمانية؟",
+    "script": "أهلاً بك! في الألمانية، الأفعال المنفصلة مثل aufstehen (يستيقظ) لها سحر خاص. عندما تقول (أنا أستيقظ)، الفعل يتشظى! تقول: Ich stehe auf. الفعل الأساسي (stehe) يأتي في المركز الثاني، والجزء المنفصل (auf) يطير إلى نهاية الجملة تماماً! هل فهمت القاعدة؟ جربها واكتب جملة في التعليقات!",
+    "description": "تعلم قاعدة الأفعال المنفصلة في الروتين اليومي بأقل من دقيقة مع قناة KlarDeutsch. اختبر معلوماتك الآن على الرابط: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-09",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1 #قواعد_الألمانية"
+  }
+}
