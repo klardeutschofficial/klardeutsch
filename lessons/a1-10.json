@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-10",
+  "level": "A1",
+  "title": "الطقس والفصول والملابس | Das Wetter, die Jahreszeiten und die Kleidung",
+  "videoScript": {
+    "intro": "أهلاً بك في درس جديد على قناة KlarDeutsch! سنتعلم اليوم كيف نتحدث عن الطقس، الفصول الأربعة، والملابس المناسبة لكل جو باللغة الألمانية بطريقة سهلة وممتعة."
+  },
+  "vocabulary": [
+    {
+      "de": "das Wetter",
+      "ar": "الطقس",
+      "exampleDe": "Das Wetter ist heute sehr schön.",
+      "exampleAr": "الطقس جميل جداً اليوم."
+    },
+    {
+      "de": "der Sommer",
+      "ar": "فصل الصيف",
+      "exampleDe": "Im Sommer scheint die Sonne.",
+      "exampleAr": "في الصيف تسطع الشمس."
+    },
+    {
+      "de": "es regnet",
+      "ar": "إنه تُمطر / تمطر",
+      "exampleDe": "Es regnet, nimm deinen Regenschirm mit!",
+      "exampleAr": "إنها تمطر، خذ مظلتك معك!"
+    },
+    {
+      "de": "die Jacke",
+      "ar": "السترة / الجاكيت",
+      "exampleDe": "Es ist kalt, ich trage eine Jacke.",
+      "exampleAr": "الجو بارد، أنا أرتدي سترة."
+    },
+    {
+      "de": "kalt",
+      "ar": "بارد",
+      "exampleDe": "Im Winter ist es oft kalt.",
+      "exampleAr": "في الشتاء غالباً ما يكون الجو بارداً."
+    },
+    {
+      "de": "die Sonne",
+      "ar": "الشمس",
+      "exampleDe": "Die Sonne scheint am Himmel.",
+      "exampleAr": "الشمس تسطع في السماء."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ماذا تعني كلمة (kalt) باللغة العربية؟",
+      "options": [
+        "حار",
+        "بارد",
+        "مشمس",
+        "ممطر"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "كيف نقول (فصل الصيف) بالألمانية؟",
+      "options": [
+        "der Winter",
+        "der Sommer",
+        "der Frühling",
+        "der Herbst"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ماذا تعني الجملة (Es regnet)?",
+      "options": [
+        "الجو حار",
+        "الشمس تسطع",
+        "إنها تمطر",
+        "الجو بارد"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "أي من الكلمات التالية تعني (سترة / جاكيت)؟",
+      "options": [
+        "die Jacke",
+        "das Wetter",
+        "die Sonne",
+        "der Schnee"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "اختر الترجمة الصحيحة لـ (Das Wetter ist schön):",
+      "options": [
+        "الطقس سيء",
+        "الطقس جميل",
+        "الطقس بارد",
+        "الطقس ممطر"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "shortsScript": {
+    "title": "كيف تقول الجاكيت والطقس بالألمانية؟ 🧥☀️",
+    "hook": "هل تعلم كيف تتحدث عن الطقس والملابس بالألمانية في دقيقة واحدة؟",
+    "script": "مرحباً بكم في KlarDeutsch! اليوم سنعرف كيف نصف الطقس والملابس. عندما يكون الجو بارداً نقول (kalt)، ونرتدي (die Jacke) أي سترة. وعندما تمطر نقول (Es regnet). للمزيد من التمارين تفضل بزيارة موقعنا التفاعلي عبر الرابط في الوصف!",
+    "description": "تعلم مفردات الطقس والملابس باللغة الألمانية بطريقة سريعة. اختبر معلوماتك الآن على موقعنا التفاعلي: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-10",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
