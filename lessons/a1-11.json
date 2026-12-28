@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-11",
+  "level": "A1",
+  "title": "الهوايات وأوقات الفراغ | Hobbys und Freizeit",
+  "videoScript": {
+    "intro": "أهلاً بكم في درس جديد على قناة KlarDeutsch! اليوم سنتعلم كيف نتحدث عن هواياتنا وأوقات فراغنا باللغة الألمانية بطريقة سهلة وممتعة."
+  },
+  "vocabulary": [
+    {
+      "de": "lesen",
+      "ar": "يقرأ",
+      "exampleDe": "Ich lese gerne Bücher in meiner Freizeit.",
+      "exampleAr": "أحب قراءة الكتب في وقت فراغي."
+    },
+    {
+      "de": "Fussball spielen",
+      "ar": "يلعب كرة القدم",
+      "exampleDe": "Wir spielen am Wochenende Fussball.",
+      "exampleAr": "نلعب كرة القدم في عطلة نهاية الأسبوع."
+    },
+    {
+      "de": "schwimmen",
+      "ar": "يسبح",
+      "exampleDe": "Kannst du gut schwimmen?",
+      "exampleAr": "هل تستطيع السباحة جيدا؟"
+    },
+    {
+      "de": "Musik hören",
+      "ar": "يستمع إلى الموسيقى",
+      "exampleDe": "Sie hört oft Pop-Musik.",
+      "exampleAr": "هي تستمع غالبا إلى موسيقى البوب."
+    },
+    {
+      "de": "kochen",
+      "ar": "يطبخ",
+      "exampleDe": "Mein Hobby ist kochen.",
+      "exampleAr": "هوايتي هي الطبخ."
+    },
+    {
+      "de": "reisen",
+      "ar": "يسافر",
+      "exampleDe": "Ich reise sehr gerne im Sommer.",
+      "exampleAr": "أحب السفر كثيرا في الصيف."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ماذا تعني كلمة (lesen) بالأربية؟",
+      "options": [
+        "يطبخ",
+        "يقرأ",
+        "يسبح",
+        "يسافر"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "كيف نقول (يلعب كرة القدم) باللغة الألمانية؟",
+      "options": [
+        "Musik hören",
+        "Fussball spielen",
+        "kochen",
+        "reisen"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "اختر الترجمة الصحيحة لـ (schwimmen):",
+      "options": [
+        "يسبح",
+        "يقرأ",
+        "يستمع",
+        "يطبخ"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ما هي الترجمة الألمانية لـ (يستمع إلى الموسيقى)؟",
+      "options": [
+        "Fussball spielen",
+        "lesen",
+        "Musik hören",
+        "reisen"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "اختر المعنى الصحيح لكلمة (kochen):",
+      "options": [
+        "يسافر",
+        "يقرأ",
+        "يسبح",
+        "يطبخ"
+      ],
+      "answerIndex": 3
+    }
+  ],
+  "shortsScript": {
+    "title": "تعلم هواياتك بالألمانية مع KlarDeutsch",
+    "hook": "هل تعرف كيف تقول هوايتك المفضلة بالألمانية في 30 ثانية؟",
+    "script": "أهلاً بكم! اليوم سنعرف كيف نتحدث عن Hobbys بالألمانية. عندما تريد القول (أنا أحب القراءة) تقول: Ich lese gerne. وعندما تلعب كرة القدم تقول: Ich spiele Fussball. لا تنسوا زيارة موقعنا التفاعلي للتدرب أكثر!",
+    "description": "تعلم أهم مفردات الهوايات وأوقات الفراغ باللغة الألمانية لمستوى A1. تدرب تفاعلياً عبر الرابط: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-11",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
