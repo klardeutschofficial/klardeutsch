@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-12",
+  "level": "A1",
+  "title": "الأفعال المساعدة können و müssen و wollen | Modalverben",
+  "videoScript": {
+    "intro": "أهلاً بك في درس جديد على قناة KlarDeutsch! سنتعلم اليوم الأفعال المساعدة الأساسية في المستوى A1: können (القدرة)، müssen (الضرورة)، و wollen (الرغبة). سنشرح كيف نستخدمها في الجملة وكيف تتغير مع الضمائر."
+  },
+  "vocabulary": [
+    {
+      "de": "können",
+      "ar": "يستطيع / يقدر",
+      "exampleDe": "Ich kann Deutsch sprechen.",
+      "exampleAr": "أستطيع التحدث باللغة الألمانية."
+    },
+    {
+      "de": "müssen",
+      "ar": "يجب / اضطر إلى",
+      "exampleDe": "Du musst heute arbeiten.",
+      "exampleAr": "يجب عليك العمل اليوم."
+    },
+    {
+      "de": "wollen",
+      "ar": "يريد",
+      "exampleDe": "Er will einen Kaffee trinken.",
+      "exampleAr": "هو يريد شرب القهوة."
+    },
+    {
+      "de": "möchten",
+      "ar": "يود / رغبة مهذبة",
+      "exampleDe": "Wir möchten Pizza essen.",
+      "exampleAr": "نحن نود أن نأكل البيتزا."
+    },
+    {
+      "de": "dürfen",
+      "ar": "يُسمح له",
+      "exampleDe": "Hier darf man nicht rauchen.",
+      "exampleAr": "هنا لا يُسمح بالتدخين."
+    },
+    {
+      "de": "sollen",
+      "ar": "ينبغي / يُطلب منه",
+      "exampleDe": "Was soll ich machen?",
+      "exampleAr": "ماذا ينبغي علي أن أفعل؟"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "اختر التصريف الصحيح للفعل mit (ich) مع الفعل können:",
+      "options": [
+        "ich kann",
+        "ich kannst",
+        "ich könne",
+        "ich können"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ما معنى الفعل المساعد müssen باللغة العربية؟",
+      "options": [
+        "يريد",
+        "يستطيع",
+        "يجب",
+        "يُسمح"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "أكمل الجملة: Wir _____ heute zu Hause bleiben. (müssen)",
+      "options": [
+        "muss",
+        "müsst",
+        "müssen",
+        "musst"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "أي من هذه الأفعال يعبر عن الرغبة (wollen) مع الضمير Er؟",
+      "options": [
+        "Er will",
+        "Er wollt",
+        "Er wollen",
+        "Er wille"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ما هو موقع الفعل الثاني في الجملة التي تحتوي على فعل مساعد؟",
+      "options": [
+        "في بداية الجملة",
+        "في منتصف الجملة",
+        "في نهاية الجملة بصيغة المصدر",
+        "قبل الفعل المساعد مباشرة"
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "shortsScript": {
+    "title": "أسرار الأفعال المساعدة في الألمانية! 🇩🇪",
+    "hook": "هل تبدو لك الأفعال المساعدة في الألمانية صعبة؟ تابع معنا لتفهمها في دقيقة واحدة!",
+    "script": "في اللغة الألمانية، عندما تستخدم فعلاً مساعداً مثل können أو müssen، فإن الفعل الأساسي يذهب مباشرة إلى نهاية الجملة بصيغته الأصلية! مثال: Ich kann gut Deutsch sprechen. أنا أستطيع التحدث بالألمانية جيداً. تابع قناة KlarDeutsch للمزيد من الدروس السهلة!",
+    "description": "تعلم الأفعال المساعدة في اللغة الألمانية بطريقة مبسطة مع KlarDeutsch. اختبر معلوماتك الآن على موقعنا: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-12",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
