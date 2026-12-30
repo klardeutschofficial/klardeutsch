@@ -49,8 +49,28 @@
     h1 { font-size: 1.4rem; margin-bottom: 8px; }
     .de { font-family: 'Montserrat', sans-serif; direction: ltr; unicode-bidi: embed; display: inline-block; }
     .de-example {
-      font-family: 'Montserrat', sans-serif; direction: ltr; unicode-bidi: isolate;
-      text-align: left; display: block; margin-top: 4px; color: var(--muted); font-size: 0.88rem;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: plaintext;
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .ar-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      direction: rtl;
+      text-align: right;
+    }
+    .de {
+      font-family: 'Montserrat', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
     }
     .phrase-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -197,38 +217,38 @@
       summaryPhrases: [
         {
           de: "Sport / spielen / Straße / verstehen",
-          ar: "sp و st في بداية الكلمة أو المقطع تُنطق (شب / شت) كما في Sport و Straße و ver-stehen.",
-          exampleDe: "لكن في وسط الكلمة أو آخرها تُنطق عادية (سب / ست) مثل: ist / Fest / Knospe"
+          ar: `الأحرف <span class="de">sp</span> و <span class="de">st</span> في بداية الكلمة أو المقطع تُنطق (شب / شت) كما في <span class="de">Sport</span> و <span class="de">Straße</span> و <span class="de">ver-stehen</span>.`,
+          exampleDe: `لكن في وسط الكلمة أو آخرها تُنطق عادية (سب / ست) مثل: <span class="de">ist / Fest / Knospe</span>`
         },
         {
           de: "ei (mein, Zeit)  ≠  ie (wie, sieben)",
-          ar: "ei تُنطق (آي) مثل mein، بينما ie تُنطق (إي طويلة) مثل wie.",
-          exampleDe: "Mein Name ist... / Wie geht es dir?"
+          ar: `التركيبة <span class="de">ei</span> تُنطق (آي) مثل <span class="de">mein</span>، بينما <span class="de">ie</span> تُنطق (إي طويلة) مثل <span class="de">wie</span>.`,
+          exampleDe: `<span class="de">Mein Name ist... / Wie geht es dir?</span>`
         },
         {
           de: "eu / äu (neu, Häuser)",
-          ar: "الحرفان eu و äu يُنطقان معاً (أوي) دائماً.",
-          exampleDe: "Das Auto ist neu. / Die Häuser sind groß."
+          ar: `الحرفان <span class="de">eu</span> و <span class="de">äu</span> يُنطقان معاً (أوي) دائماً.`,
+          exampleDe: `<span class="de">Das Auto ist neu. / Die Häuser sind groß.</span>`
         },
         {
           de: "sch (Schule, Fisch)",
-          ar: "sch تُنطق دائماً (ش) في أي مكان من الكلمة.",
-          exampleDe: "Ich gehe in die Schule."
+          ar: `التركيبة <span class="de">sch</span> تُنطق دائماً (ش) في أي مكان من الكلمة.`,
+          exampleDe: `<span class="de">Ich gehe in die Schule.</span>`
         },
         {
           de: "ch (ich, Mädchen)  ≠  (Buch, machen)",
-          ar: "بعد (i, e, ä, ö, ü) تُنطق ناعمة خفيفة (ش/خ ناعمة). بعد (a, o, u) تُنطق (خ) واضحة.",
-          exampleDe: "Ich lerne Deutsch. / Ich mache ein Buch auf."
+          ar: `بعد (<span class="de">i, e, ä, ö, ü</span>) تُنطق ناعمة خفيفة (ش/خ ناعمة). بعد (<span class="de">a, o, u</span>) تُنطق (خ) واضحة.`,
+          exampleDe: `<span class="de">Ich lerne Deutsch. / Ich mache ein Buch auf.</span>`
         },
         {
           de: "w (Wasser)  /  v (Vater)  /  z (Zeit)",
-          ar: "w تُنطق (ف)، و v غالباً تُنطق (ف) أيضاً، بينما z تُنطق (تس).",
-          exampleDe: "Wo ist mein Vater? / Ich habe keine Zeit."
+          ar: `حرف <span class="de">w</span> يُنطق (ف)، و <span class="de">v</span> غالباً يُنطق (ف) أيضاً، بينما <span class="de">z</span> يُنطق (تس).`,
+          exampleDe: `<span class="de">Wo ist mein Vater? / Ich habe keine Zeit.</span>`
         },
         {
           de: "ä, ö, ü, ß (Straße, schön, über)",
-          ar: "ß تُنطق (س مشددة). و ä كـ (إيه مفتوحة)، و ö بضم الشفتين عند نطق e، و ü بضم الشفتين عند نطق i.",
-          exampleDe: "Die Straße ist schön. / Ich spreche über dich."
+          ar: `حرف <span class="de">ß</span> يُنطق (س مشددة). و <span class="de">ä</span> كـ (إيه مفتوحة)، و <span class="de">ö</span> بضم الشفتين عند نطق <span class="de">e</span>، و <span class="de">ü</span> بضم الشفتين عند نطق <span class="de">i</span>.`,
+          exampleDe: `<span class="de">Die Straße ist schön. / Ich spreche über dich.</span>`
         }
       ],
       questions: [
@@ -571,7 +591,7 @@
         <div class="phrase-row">
           <div style="flex: 1;">
             <strong class="de" style="font-size:1.05rem;">${p.de}</strong>
-            <div style="color:var(--muted); font-size:0.9rem;">${p.ar}</div>
+            <div class="ar-desc">${p.ar}</div>
             ${p.exampleDe ? `<span class="de-example">${p.exampleDe}</span>` : ""}
           </div>
           <div style="display:flex; gap:6px;">
