@@ -16,6 +16,7 @@
       --white: #FFFFFF;
       --muted: #CBD5E1;
       --success: #22C55E;
+      --locked: #64748B;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -27,7 +28,7 @@
       display: flex;
       justify-content: center;
     }
-    .container { width: 100%; max-width: 720px; }
+    .container { width: 100%; max-width: 760px; }
     .header {
       display: flex; justify-content: space-between; align-items: center;
       background: var(--card); border: 1px solid var(--border);
@@ -37,6 +38,9 @@
     .brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 0.5px; }
     .brand span { color: var(--gold); }
     .badge { background: var(--red); color: var(--white); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+    .badge-gold { background: rgba(255, 206, 0, 0.2); border: 1px solid var(--gold); color: var(--gold); }
+    .badge-ok { background: rgba(34, 197, 94, 0.2); border: 1px solid var(--success); color: var(--success); }
+    .badge-lock { background: rgba(100, 116, 139, 0.25); border: 1px solid var(--locked); color: var(--muted); }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 24px; margin-bottom: 18px;
@@ -50,7 +54,7 @@
     }
     .phrase-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px; border-bottom: 1px solid var(--border); gap: 10px;
+      padding: 14px 12px; border-bottom: 1px solid var(--border); gap: 10px;
     }
     .phrase-row:last-child { border-bottom: none; }
     .btn-audio {
@@ -59,14 +63,35 @@
       cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.85rem;
     }
     .btn-audio:hover { background: var(--gold); color: #0F172A; }
+
+    /* كروت الكورسات */
+    .course-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px;
+    }
+    .course-tab {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--white); padding: 10px 14px; border-radius: 12px;
+      cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.9rem;
+      display: flex; align-items: center; gap: 6px; transition: 0.2s;
+    }
+    .course-tab:hover:not(.locked) { border-color: var(--gold); background: rgba(255,206,0,0.1); }
+    .course-tab.active { background: var(--gold); color: #0F172A; border-color: var(--gold); }
+    .course-tab.locked { opacity: 0.55; cursor: not-allowed; }
+    .course-header-box {
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(0,0,0,0.22); border: 1px solid var(--border);
+      margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
     .lesson-item {
       display: flex; justify-content: space-between; align-items: center;
       padding: 16px; margin-top: 12px; border-radius: 14px;
       background: rgba(255,255,255,0.06); border: 1px solid var(--border);
       text-decoration: none; color: var(--white); transition: 0.2s;
     }
-    .lesson-item:hover { border-color: var(--gold); background: rgba(255,206,0,0.08); }
-    .option-btn, .word-chip {
+    .lesson-item:hover:not(.locked-item) { border-color: var(--gold); background: rgba(255,206,0,0.08); }
+    .lesson-item.locked-item { opacity: 0.5; pointer-events: none; }
+
+    .option-btn {
       width: 100%; text-align: right; background: rgba(255,255,255,0.08);
       border: 1px solid var(--border); color: var(--white);
       padding: 14px 16px; border-radius: 12px; margin-top: 10px;
@@ -75,11 +100,6 @@
     .option-btn:hover { border-color: var(--gold); background: rgba(255,206,0,0.1); }
     .option-btn.correct { background: rgba(34,197,94,0.2); border-color: var(--success); }
     .option-btn.wrong { background: rgba(230,0,0,0.25); border-color: var(--red); }
-    .word-bank, .answer-box {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 48px;
-      padding: 10px; border-radius: 12px; background: rgba(0,0,0,0.25); direction: ltr;
-    }
-    .word-chip { width: auto; margin-top: 0; padding: 8px 14px; font-family: 'Montserrat', sans-serif; }
     .btn-primary {
       background: var(--gold); color: #0F172A; border: none;
       padding: 12px 24px; border-radius: 12px; font-family: inherit;
@@ -96,6 +116,9 @@
       background: rgba(255,255,255,0.08); border-right: 4px solid var(--gold);
       color: var(--muted); font-size: 0.95rem;
     }
+    .rule-note {
+      font-size: 0.88rem; color: var(--gold); margin-top: 3px;
+    }
     .progress { height: 6px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
     .progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width 0.3s; }
     .hidden { display: none; }
@@ -106,24 +129,29 @@
   <div class="container">
     <a href="./" class="header">
       <div class="brand">Klar<span>Deutsch</span></div>
-      <div class="badge" id="level-badge">A1</div>
+      <div class="badge" id="level-badge">مسار التعلّم</div>
     </a>
 
-    <!-- الصفحة الرئيسية: قائمة الدروس -->
+    <!-- الصفحة الرئيسية: الكورسات المقسّمة والمرتبة -->
     <div id="home-view" class="card hidden">
-      <h1>📚 دروس KlarDeutsch التفاعلية</h1>
-      <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 10px;">اختر درساً لبدء المراجعة وحل الاختبار التفاعلي:</p>
-      <div id="lessons-list">جاري تحميل قائمة الدروس...</div>
+      <h1>📚 مسار KlarDeutsch التفاعلي</h1>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        المستويات مقسّمة ومقفلة بالتسلسل؛ أكمِل <strong>Alphabet</strong> أولاً ليُفتح لك <strong>A1</strong>، وهكذا مع بقية المستويات.
+      </p>
+
+      <div class="course-tabs" id="course-tabs"></div>
+      <div id="course-content">جاري تحميل قائمة الدروس...</div>
     </div>
 
-    <!-- عرض الدرس والاختبار -->
+    <!-- عرض الدرس / Alphabet والاختبار -->
     <div id="lesson-view" class="hidden">
-      <a href="./" class="back-link">→ العودة إلى قائمة الدروس</a>
+      <a href="./" class="back-link">→ العودة إلى مسار الكورسات</a>
 
       <div class="card">
         <h1 id="lesson-title">جاري تحميل الدرس...</h1>
+        <p id="lesson-subtitle" style="color: var(--muted); font-size: 0.93rem; margin-bottom: 8px;"></p>
         <details style="margin-top: 12px;" open>
-          <summary>🎧 ملخص سريع للجمل (اضغط للاستماع)</summary>
+          <summary id="summary-heading">🎧 ملخص سريع للجمل (اضغط للاستماع)</summary>
           <div id="summary-list" style="margin-top: 10px;"></div>
         </details>
       </div>
@@ -141,19 +169,174 @@
       <div class="card hidden" id="result-card" style="text-align: center;">
         <h2 style="font-size: 1.6rem; color: var(--gold);">أحسنت! 🎉</h2>
         <p id="score-text" style="font-size: 1.2rem; margin: 14px 0;"></p>
+        <p id="unlock-msg" style="color: var(--success); font-weight: 700; margin-bottom: 8px;"></p>
         <button class="btn-primary" onclick="location.reload()">إعادة التمرين ↻</button>
-        <a href="./" class="option-btn" style="display:block; text-align:center; text-decoration:none; margin-top:10px;">العودة إلى قائمة الدروس</a>
+        <a href="./" class="option-btn" style="display:block; text-align:center; text-decoration:none; margin-top:10px;">العودة إلى مسار الكورسات</a>
       </div>
     </div>
   </div>
 
   <script>
     const GITHUB_REPO = "klardeutschofficial/klardeutsch";
+    const COURSE_ORDER = ["ALPHABET", "A1", "A2", "B1", "B2"];
+    const COURSE_META = {
+      ALPHABET: { label: "Alphabet", title: "الحروف وقواعد النطق الألمانية", icon: "🔤" },
+      A1: { label: "A1", title: "المستوى المبتدئ A1", icon: "1️⃣" },
+      A2: { label: "A2", title: "المستوى الأساسي A2", icon: "2️⃣" },
+      B1: { label: "B1", title: "المستوى المتوسط B1", icon: "3️⃣" },
+      B2: { label: "B2", title: "المستوى فوق المتوسط B2", icon: "4️⃣" }
+    };
+
+    // درس مدمج: قواعد نطق الحروف والاختلافات الألمانية
+    const ALPHABET_LESSON = {
+      lessonId: "alphabet-01",
+      level: "ALPHABET",
+      title: "الحروف الألمانية وقواعد النطق الأساسية",
+      subtitle: "تعلّم أهم الفروقات التي تُميز النطق الألماني قبل دخول A1 (اضغط على 🔊 للاستماع و 🐢 للنطق البطيء).",
+      summaryHeading: "🔤 أهم اختلافات النطق الألماني مع أمثلة",
+      summaryPhrases: [
+        {
+          de: "Sport / spielen / Straße / verstehen",
+          ar: "sp و st في بداية الكلمة أو المقطع تُنطق (شب / شت) كما في Sport و Straße و ver-stehen.",
+          exampleDe: "لكن في وسط الكلمة أو آخرها تُنطق عادية (سب / ست) مثل: ist / Fest / Knospe"
+        },
+        {
+          de: "ei (mein, Zeit)  ≠  ie (wie, sieben)",
+          ar: "ei تُنطق (آي) مثل mein، بينما ie تُنطق (إي طويلة) مثل wie.",
+          exampleDe: "Mein Name ist... / Wie geht es dir?"
+        },
+        {
+          de: "eu / äu (neu, Häuser)",
+          ar: "الحرفان eu و äu يُنطقان معاً (أوي) دائماً.",
+          exampleDe: "Das Auto ist neu. / Die Häuser sind groß."
+        },
+        {
+          de: "sch (Schule, Fisch)",
+          ar: "sch تُنطق دائماً (ش) في أي مكان من الكلمة.",
+          exampleDe: "Ich gehe in die Schule."
+        },
+        {
+          de: "ch (ich, Mädchen)  ≠  (Buch, machen)",
+          ar: "بعد (i, e, ä, ö, ü) تُنطق ناعمة خفيفة (ش/خ ناعمة). بعد (a, o, u) تُنطق (خ) واضحة.",
+          exampleDe: "Ich lerne Deutsch. / Ich mache ein Buch auf."
+        },
+        {
+          de: "w (Wasser)  /  v (Vater)  /  z (Zeit)",
+          ar: "w تُنطق (ف)، و v غالباً تُنطق (ف) أيضاً، بينما z تُنطق (تس).",
+          exampleDe: "Wo ist mein Vater? / Ich habe keine Zeit."
+        },
+        {
+          de: "ä, ö, ü, ß (Straße, schön, über)",
+          ar: "ß تُنطق (س مشددة). و ä كـ (إيه مفتوحة)، و ö بضم الشفتين عند نطق e، و ü بضم الشفتين عند نطق i.",
+          exampleDe: "Die Straße ist schön. / Ich spreche über dich."
+        }
+      ],
+      questions: [
+        {
+          type: "mcq",
+          prompt: "كيف تُنطق st في كلمة Straße (في بداية الكلمة)؟",
+          germanText: "Straße",
+          options: [
+            { text: "تُنطق (شت)", isCorrect: true },
+            { text: "تُنطق (ست) عادية", isCorrect: false },
+            { text: "تُنطق (تس)", isCorrect: false },
+            { text: "لا يُنطق حرف s", isCorrect: false }
+          ],
+          explanation: "في بداية الكلمة أو بداية المقطع تُنطق st كـ (شت)، أما في آخر الكلمة مثل ist فتُنطق (ست)."
+        },
+        {
+          type: "mcq",
+          prompt: "هل تُنطق st في كلمة ist بنفس طريقة نطقها في بداية الكلمة؟",
+          germanText: "ist",
+          options: [
+            { text: "نعم، تُنطق (شت)", isCorrect: false },
+            { text: "لا، هنا في نهاية الكلمة فتُنطق (ست) عادية", isCorrect: true },
+            { text: "تُنطق (ش)", isCorrect: false },
+            { text: "تُنطق (زت)", isCorrect: false }
+          ],
+          explanation: "القاعدة: في بداية الكلمة/المقطع = (شت / شب)، أما في وسط الكلمة أو نهايتها = (ست / سب)."
+        },
+        {
+          type: "mcq",
+          prompt: "ما الفرق في النطق بين ei و ie في الألمانية؟",
+          germanText: "mein / wie",
+          options: [
+            { text: "ei تُنطق (آي) و ie تُنطق (إي طويلة)", isCorrect: true },
+            { text: "ei تُنطق (إي طويلة) و ie تُنطق (آي)", isCorrect: false },
+            { text: "كلاهما يُنطق بنفس الصوت", isCorrect: false },
+            { text: "ei تُنطق (أوي)", isCorrect: false }
+          ],
+          explanation: "mein تُنطق (ماين)، بينما wie تُنطق (في)."
+        },
+        {
+          type: "mcq",
+          prompt: "كيف تُنطق eu / äu في كلمتي neu و Häuser؟",
+          germanText: "neu, Häuser",
+          options: [
+            { text: "أوي", isCorrect: true },
+            { text: "آي", isCorrect: false },
+            { text: "إي طويلة", isCorrect: false },
+            { text: "أو طويلة", isCorrect: false }
+          ],
+          explanation: "التركيبتان eu و äu تعطيان دائماً صوت (أوي)."
+        },
+        {
+          type: "mcq",
+          prompt: "كيف يُنطق حرف z في كلمة Zeit؟",
+          germanText: "Zeit",
+          options: [
+            { text: "مثل حرف (ز) الإنجليزي", isCorrect: false },
+            { text: "مثل صوت (تس)", isCorrect: true },
+            { text: "مثل صوت (ش)", isCorrect: false },
+            { text: "مثل صوت (ف)", isCorrect: false }
+          ],
+          explanation: "حرف z في الألمانية يُنطق دائماً (تس) مثل: Zeit (تسايت)."
+        }
+      ]
+    };
 
     let LESSON_DATA = null;
     let currentIdx = 0;
     let score = 0;
     let answered = false;
+    let allLessonsByCourse = { ALPHABET: [ALPHABET_LESSON], A1: [], A2: [], B1: [], B2: [] };
+    let activeCourse = "ALPHABET";
+
+    function getSavedProgress() {
+      try {
+        return JSON.parse(localStorage.getItem("klardeutsch_progress") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function isCourseCompleted(courseKey, saved) {
+      const lessons = allLessonsByCourse[courseKey] || [];
+      if (courseKey === "ALPHABET") {
+        return Boolean(saved["alphabet-01"]);
+      }
+      if (!lessons.length) return false;
+      // يُعتبر المستوى مكتملاً عند إنهاء الامتحان (exam) إن وجد، أو إنهاء آخر درس فيه
+      const exam = lessons.find(l => l.id.toLowerCase().endsWith("exam"));
+      if (exam) return Boolean(saved[exam.id]);
+      return Boolean(saved[lessons[lessons.length - 1].id]);
+    }
+
+    function isCourseUnlocked(courseKey, saved) {
+      const idx = COURSE_ORDER.indexOf(courseKey);
+      if (idx <= 0) return true; // Alphabet مفتوح دائماً
+      const prevCourse = COURSE_ORDER[idx - 1];
+      return isCourseCompleted(prevCourse, saved);
+    }
+
+    function sortLessons(lessons) {
+      return lessons.sort((a, b) => {
+        const aExam = a.id.toLowerCase().endsWith("exam") ? 1 : 0;
+        const bExam = b.id.toLowerCase().endsWith("exam") ? 1 : 0;
+        if (aExam !== bExam) return aExam - bExam;
+        return a.id.localeCompare(b.id, undefined, { numeric: true });
+      });
+    }
 
     function speakGerman(text, audioUrl = "", rate = 1.0) {
       if (audioUrl) {
@@ -165,8 +348,7 @@
       }
     }
 
-  let cachedGermanVoice = null;
-
+    let cachedGermanVoice = null;
     function getBestGermanVoice() {
       if (cachedGermanVoice) return cachedGermanVoice;
       const preferredVoices = [
@@ -188,9 +370,7 @@
 
     function fallbackSpeak(text, rate = 1.0) {
       if ('speechSynthesis' in window) {
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-        }
+        if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'de-DE';
         u.rate = rate;
@@ -199,33 +379,105 @@
         window.speechSynthesis.speak(u);
       }
     }
-
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
+    function renderCoursesUI() {
+      const saved = getSavedProgress();
+      const tabsEl = document.getElementById("course-tabs");
+      const contentEl = document.getElementById("course-content");
+
+      tabsEl.innerHTML = COURSE_ORDER.map(key => {
+        const unlocked = isCourseUnlocked(key, saved);
+        const done = isCourseCompleted(key, saved);
+        const meta = COURSE_META[key];
+        const icon = !unlocked ? "🔒" : (done ? "✅" : meta.icon);
+        return `
+          <button
+            class="course-tab ${activeCourse === key ? "active" : ""} ${!unlocked ? "locked" : ""}"
+            onclick="${unlocked ? `selectCourse('${key}')` : ""}"
+            title="${unlocked ? meta.title : "مقفل — أكمِل المستوى السابق أولاً"}"
+          >
+            <span>${icon}</span>
+            <span>${meta.label}</span>
+          </button>
+        `;
+      }).join("");
+
+      const meta = COURSE_META[activeCourse];
+      const lessons = allLessonsByCourse[activeCourse] || [];
+      const unlocked = isCourseUnlocked(activeCourse, saved);
+
+      let html = `
+        <div class="course-header-box">
+          <div>
+            <div style="font-weight:800; font-size:1.1rem;">${meta.icon} ${meta.title}</div>
+            <div style="color:var(--muted); font-size:0.86rem;">
+              ${activeCourse === "ALPHABET" ? "خطوة البداية الأساسية لنطق الألمانية بشكل صحيح" : `عدد الدروس المتاحة حالياً: ${lessons.length}`}
+            </div>
+          </div>
+          <span class="badge ${isCourseCompleted(activeCourse, saved) ? "badge-ok" : "badge-gold"}">
+            ${isCourseCompleted(activeCourse, saved) ? "مكتمل ✅" : "مفتوح"}
+          </span>
+        </div>
+      `;
+
+      if (!unlocked) {
+        const prev = COURSE_ORDER[COURSE_ORDER.indexOf(activeCourse) - 1];
+        html += `<p style="color: var(--muted);">🔒 هذا المستوى مقفل حالياً. أكمِل <strong>${COURSE_META[prev].label}</strong> أولاً لفتحه.</p>`;
+      } else if (activeCourse === "ALPHABET") {
+        const prog = saved["alphabet-01"];
+        html += `
+          <a class="lesson-item" href="./?lesson=alphabet-01">
+            <div>
+              <div style="font-weight:700; font-size:1.05rem;">${ALPHABET_LESSON.title}</div>
+              <div style="color:var(--muted); font-size:0.85rem; margin-top:4px;">شرح sp/st و ei/ie و ch و Umlaute + 5 أسئلة سريعة</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${prog ? `<span class="badge badge-ok">✅ ${prog.score}/${prog.total}</span>` : `<span class="badge badge-gold">ابدأ الآن</span>`}
+            </div>
+          </a>
+        `;
+      } else if (!lessons.length) {
+        html += `<p style="color: var(--muted);">لا توجد دروس منشورة في مستوى ${meta.label} بعد. سيتم توليدها تلقائياً وفق الجدول.</p>`;
+      } else {
+        html += lessons.map(item => {
+          const prog = saved[item.id];
+          const isExam = item.id.toLowerCase().endsWith("exam");
+          return `
+            <a class="lesson-item" href="./?lesson=${encodeURIComponent(item.id)}">
+              <div>
+                <div style="font-weight:700; font-size:1.05rem;">${isExam ? "🏆 " : ""}${item.title}</div>
+                <div style="color:var(--muted); font-size:0.85rem; margin-top:4px;" class="de">${item.id}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                ${prog ? `<span class="badge badge-ok">✅ ${prog.score}/${prog.total}</span>` : ""}
+                <span class="badge ${isExam ? "badge-gold" : ""}">${isExam ? "امتحان" : item.level}</span>
+              </div>
+            </a>
+          `;
+        }).join("");
+      }
+
+      contentEl.innerHTML = html;
+    }
+
+    function selectCourse(key) {
+      activeCourse = key;
+      renderCoursesUI();
+    }
+
     async function loadLessonsList() {
       const homeView = document.getElementById("home-view");
-      const listEl = document.getElementById("lessons-list");
       homeView.classList.remove("hidden");
 
       try {
         const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/lessons`);
         if (!res.ok) throw new Error();
-        const files = (await res.json())
-          .filter(f => f.name.endsWith(".json"))
-          .sort((a, b) => a.name.localeCompare(b.name));
+        const files = (await res.json()).filter(f => f.name.endsWith(".json"));
 
-        if (!files.length) {
-          listEl.innerHTML = `<p style="color: var(--muted);">لا توجد دروس مضافة حالياً.</p>`;
-          return;
-        }
-        let savedProgress = {};
-        try {
-          savedProgress = JSON.parse(localStorage.getItem("klardeutsch_progress") || "{}");
-        } catch {}
-        
-        const itemsHtml = await Promise.all(files.map(async f => {
+        const loaded = await Promise.all(files.map(async f => {
           const id = f.name.replace(/\.json$/, "");
           let title = id;
           let level = "A1";
@@ -235,30 +487,33 @@
               const raw = await dRes.json();
               const data = raw.quiz_data || raw;
               title = data.title || id;
-              level = data.level || "A1";
+              level = (data.level || id.split("-")[0] || "A1").toUpperCase();
             }
           } catch {}
-          return `
-            <a class="lesson-item" href="./?lesson=${encodeURIComponent(id)}">
-              <div>
-                <div style="font-weight:700; font-size:1.05rem;">${title}</div>
-                <div style="color:var(--muted); font-size:0.85rem; margin-top:4px;" class="de">${id}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                ${savedProgress[id] ? `<span style="background:rgba(34,197,94,0.2); border:1px solid var(--success); color:var(--success); padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;">✅ ${savedProgress[id].score}/${savedProgress[id].total}</span>` : ""}
-                <span class="badge">${level}</span>
-              </div>
-            </a>
-          `;
+          return { id, title, level };
         }));
 
-        listEl.innerHTML = itemsHtml.join("");
+        allLessonsByCourse = { ALPHABET: [ALPHABET_LESSON], A1: [], A2: [], B1: [], B2: [] };
+        loaded.forEach(item => {
+          const key = COURSE_ORDER.includes(item.level) ? item.level : "A1";
+          allLessonsByCourse[key].push(item);
+        });
+        ["A1", "A2", "B1", "B2"].forEach(k => sortLessons(allLessonsByCourse[k]));
+
+        const saved = getSavedProgress();
+        // اختر أول مستوى مفتوح وغير مكتمل تلقائياً
+        const nextOpen = COURSE_ORDER.find(k => isCourseUnlocked(k, saved) && !isCourseCompleted(k, saved));
+        activeCourse = nextOpen || "ALPHABET";
+
+        renderCoursesUI();
       } catch {
-        listEl.innerHTML = `<p style="color: var(--muted);">تعذّر تحميل قائمة الدروس تلقائياً. تأكد من الاتصال بالإنترنت.</p>`;
+        document.getElementById("course-content").innerHTML = `<p style="color: var(--muted);">تعذّر تحميل قائمة الدروس تلقائياً. تأكد من الاتصال بالإنترنت.</p>`;
       }
     }
 
     async function loadLesson(lessonId) {
+      if (lessonId === "alphabet-01") return ALPHABET_LESSON;
+
       const res = await fetch(`./lessons/${lessonId}.json`);
       if (!res.ok) throw new Error("Lesson not found");
       const raw = await res.json();
@@ -269,7 +524,9 @@
         return {
           lessonId: data.lessonId || lessonId,
           title: data.title || `الدرس: ${lessonId}`,
-          level: data.level || "A1",
+          subtitle: (data.videoScript && data.videoScript.intro) || "",
+          level: (data.level || "A1").toUpperCase(),
+          summaryHeading: "🎧 ملخص سريع للجمل (اضغط للاستماع)",
           summaryPhrases: vocab.map(v => ({
             de: v.de,
             ar: v.ar || "",
@@ -305,7 +562,9 @@
       LESSON_DATA = data;
       document.getElementById("lesson-view").classList.remove("hidden");
       document.getElementById("lesson-title").textContent = data.title;
+      document.getElementById("lesson-subtitle").textContent = data.subtitle || "";
       document.getElementById("level-badge").textContent = data.level || "A1";
+      document.getElementById("summary-heading").textContent = data.summaryHeading || "🎧 ملخص سريع للجمل (اضغط للاستماع)";
 
       const summaryList = document.getElementById("summary-list");
       summaryList.innerHTML = (data.summaryPhrases || []).map(p => `
@@ -335,9 +594,9 @@
       document.getElementById("next-btn").classList.add("hidden");
 
       const deDisplay = document.getElementById("german-display");
-      if (false) {
+      if (q.germanText) {
         deDisplay.innerHTML = `
-          <span class="de" style="font-size:1.3rem; font-weight:700; margin-left:8px;">${q.germanText}</span>
+          <span class="de" style="font-size:1.25rem; font-weight:700; margin-left:8px;">${q.germanText}</span>
           <button class="btn-audio" onclick="speakGerman('${q.germanText.replace(/'/g, "\\'")}', '${q.audioUrl || ""}', 1)">🔊 استمع</button>
         `;
       } else {
@@ -347,63 +606,15 @@
       const area = document.getElementById("interaction-area");
       area.innerHTML = "";
 
-      if (q.type === "mcq") {
-        q.options.forEach(opt => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn";
-          btn.dir = "auto";
-          btn.style.textAlign = "start";
-          btn.textContent = opt.text;
-          btn.onclick = () => checkMcq(btn, opt.isCorrect, q);
-          area.appendChild(btn);
-        });
-      } else if (q.type === "fill") {
-        area.innerHTML = `<div class="de" style="font-size:1.2rem; margin-bottom:12px;">${q.sentenceBefore} <strong style="color:var(--gold)">______</strong> ${q.sentenceAfter}</div>`;
-        q.options.forEach(opt => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn de";
-          btn.textContent = opt;
-          btn.onclick = () => checkMcq(btn, opt === q.correctAnswer, q);
-          area.appendChild(btn);
-        });
-      } else if (q.type === "order") {
-        let selected = [];
-        const answerBox = document.createElement("div");
-        answerBox.className = "answer-box";
-        const wordBank = document.createElement("div");
-        wordBank.className = "word-bank";
-
-        q.words.forEach(w => {
-          const chip = document.createElement("button");
-          chip.className = "word-chip";
-          chip.textContent = w;
-          chip.onclick = () => {
-            if (answered) return;
-            if (selected.includes(w)) {
-              selected = selected.filter(x => x !== w);
-              wordBank.appendChild(chip);
-            } else {
-              selected.push(w);
-              answerBox.appendChild(chip);
-            }
-          };
-          wordBank.appendChild(chip);
-        });
-
-        const checkBtn = document.createElement("button");
-        checkBtn.className = "btn-primary";
-        checkBtn.textContent = "تحقق من الإجابة";
-        checkBtn.onclick = () => {
-          if (answered) return;
-          const isCorrect = JSON.stringify(selected) === JSON.stringify(q.correctOrder);
-          finishQuestion(isCorrect, q);
-          checkBtn.classList.add("hidden");
-        };
-
-        area.appendChild(answerBox);
-        area.appendChild(wordBank);
-        area.appendChild(checkBtn);
-      }
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.dir = "auto";
+        btn.style.textAlign = "start";
+        btn.textContent = opt.text;
+        btn.onclick = () => checkMcq(btn, opt.isCorrect, q);
+        area.appendChild(btn);
+      });
     }
 
     function checkMcq(btn, isCorrect, q) {
@@ -412,16 +623,13 @@
       finishQuestion(isCorrect, q);
     }
 
- let sharedAudioCtx = null;
-
+    let sharedAudioCtx = null;
     function getAudioCtx() {
       if (!sharedAudioCtx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         sharedAudioCtx = new AudioCtx();
       }
-      if (sharedAudioCtx.state === "suspended") {
-        sharedAudioCtx.resume();
-      }
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
       return sharedAudioCtx;
     }
 
@@ -429,17 +637,13 @@
       try {
         const ctx = getAudioCtx();
         const now = ctx.currentTime;
-
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-
         osc.type = "triangle";
         osc.frequency.setValueAtTime(185, now);
-
         gain.gain.setValueAtTime(0.45, now);
         gain.gain.setValueAtTime(0.45, now + 0.35);
         gain.gain.exponentialRampToValueAtTime(0.01, now + 0.48);
-
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
@@ -455,8 +659,7 @@
       } else {
         playErrorSound();
       }
-      const fb = document.getElementById("feedback-area");
-      fb.innerHTML = `<div class="explanation"><strong>${isCorrect ? "✅ إجابة صحيحة!" : "❌ إجابة غير صحيحة."}</strong><br><span dir="auto" style="unicode-bidi: plaintext;">${q.explanation}</span></div>`;
+      document.getElementById("feedback-area").innerHTML = `<div class="explanation"><strong>${isCorrect ? "✅ إجابة صحيحة!" : "❌ إجابة غير صحيحة."}</strong><br><span dir="auto" style="unicode-bidi: plaintext;">${q.explanation}</span></div>`;
       document.getElementById("next-btn").classList.remove("hidden");
     }
 
@@ -469,11 +672,13 @@
         document.getElementById("quiz-card").classList.add("hidden");
         document.getElementById("result-card").classList.remove("hidden");
         document.getElementById("score-text").textContent = `نتيجتك: ${score} من ${LESSON_DATA.questions.length}`;
-       // حفظ نتيجة الدرس في متصفح الطالب
         try {
-          const saved = JSON.parse(localStorage.getItem("klardeutsch_progress") || "{}");
+          const saved = getSavedProgress();
           saved[LESSON_DATA.lessonId] = { score: score, total: LESSON_DATA.questions.length };
           localStorage.setItem("klardeutsch_progress", JSON.stringify(saved));
+          if (LESSON_DATA.lessonId === "alphabet-01") {
+            document.getElementById("unlock-msg").textContent = "🔓 مبروك! تم فتح المستوى A1 الآن.";
+          }
         } catch {}
       }
     }
