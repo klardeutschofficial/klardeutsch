@@ -265,7 +265,7 @@
       const data = raw.quiz_data || raw;
 
       if (data.quiz && !data.questions) {
-        const vocab = (data.videoScript && data.videoScript.vocabulary) || [];
+        const vocab = data.vocabulary || (data.videoScript && data.videoScript.vocabulary) || [];
         return {
           lessonId: data.lessonId || lessonId,
           title: data.title || `الدرس: ${lessonId}`,
@@ -276,17 +276,26 @@
             exampleDe: v.exampleDe || "",
             audioUrl: ""
           })),
-          questions: data.quiz.map(q => ({
-            type: "mcq",
-            prompt: q.question || q.prompt || "",
-            germanText: q.ttsText || q.germanText || "",
-            audioUrl: "",
-            options: (q.options || []).map(opt => ({
-              text: typeof opt === "string" ? opt : opt.text,
-              isCorrect: typeof opt === "string" ? opt === q.answer : !!opt.isCorrect
-            })),
-            explanation: q.explanation || `الإجابة الصحيحة: ${q.answer || ""}`
-          }))
+          questions: data.quiz.map(q => {
+            const hasIndex = typeof q.answerIndex === "number" && Array.isArray(q.options);
+            const correctText = hasIndex
+              ? (typeof q.options[q.answerIndex] === "string" ? q.options[q.answerIndex] : (q.options[q.answerIndex]?.text || ""))
+              : (q.answer || "");
+
+            return {
+              type: "mcq",
+              prompt: q.question || q.prompt || "",
+              germanText: q.ttsText || q.germanText || "",
+              audioUrl: "",
+              options: (q.options || []).map((opt, idx) => ({
+                text: typeof opt === "string" ? opt : opt.text,
+                isCorrect: hasIndex
+                  ? idx === q.answerIndex
+                  : (typeof opt === "string" ? opt === q.answer : !!opt.isCorrect)
+              })),
+              explanation: q.explanation || `الإجابة الصحيحة: ${correctText}`
+            };
+          })
         };
       }
       return data;
