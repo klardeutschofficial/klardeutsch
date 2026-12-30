@@ -41,3 +41,17 @@ jobs:
           else
             echo "No new lesson to commit."
           fi
+      - name: Install Shorts dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install edge-tts pillow arabic-reshaper python-bidi
+
+      - name: Generate YouTube Short video
+        run: python scripts/generate_short.py
+
+      - name: Upload Short video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: klardeutsch-short-${{ github.run_number }}
+          path: shorts/*.mp4
+          retention-days: 14
