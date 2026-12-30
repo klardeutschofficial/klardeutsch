@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-13",
+  "level": "A1",
+  "title": "التسوق في السوبرماركت والكميات والأسعار | Einkaufen im Supermarkt",
+  "videoScript": {
+    "intro": "أهلاً بك في درس جديد على قناة KlarDeutsch! اليوم سنتعلم كيف تتسوق في السوبرماركت الألماني، كيف تسأل عن الأسعار، وتطلب الكميات المختلفة بثقة وسهولة."
+  },
+  "vocabulary": [
+    {
+      "de": "das Kilo",
+      "ar": "الكيلو",
+      "exampleDe": "Ich möchte ein Kilo Äpfel, bitte.",
+      "exampleAr": "أريد كيلو تفاح من فضلك."
+    },
+    {
+      "de": "die Flasche",
+      "ar": "الزجاجة",
+      "exampleDe": "Eine Flasche Wasser kostet 50 Cent.",
+      "exampleAr": "زجاجة ماء تكلف 50 سنتاً."
+    },
+    {
+      "de": "kostet",
+      "ar": "يُكلف / يبلغ سعره",
+      "exampleDe": "Wie viel kostet das?",
+      "exampleAr": "كم يبلغ سعر هذا؟"
+    },
+    {
+      "de": "teuer",
+      "ar": "غالي الثمن",
+      "exampleDe": "Der Käse ist zu teuer.",
+      "exampleAr": "الجبن غالي الثمن جداً."
+    },
+    {
+      "de": "günstig",
+      "ar": "رخيص / مناسب السعر",
+      "exampleDe": "Das Brot hier ist sehr günstig.",
+      "exampleAr": "الخبز هنا رخيص جداً."
+    },
+    {
+      "de": "die Packung",
+      "ar": "العبوة / الباكيت",
+      "exampleDe": "Ich brauche eine Packung Milch.",
+      "exampleAr": "أحتاج عبوة حليب."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "كيف تسأل عن سعر شيء ما باللغة الألمانية؟",
+      "options": [
+        "Wie geht es dir?",
+        "Wie viel kostet das?",
+        "Woher kommst du?",
+        "Was ist das?"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ما معنى كلمة (teuer) بالعربية؟",
+      "options": [
+        "رخيص",
+        "طازج",
+        "غالي",
+        "كبير"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "اختر الكمية الصحيحة لشراء الماء:",
+      "options": [
+        "Eine Flasche Wasser",
+        "Ein Kilo Wasser",
+        "Eine Packung Wasser",
+        "Ein Stück Wasser"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ماذا تعني كلمة (günstig)؟",
+      "options": [
+        "مرتفع",
+        "رخيص أو مناسب السعر",
+        "بارد",
+        "لذيذ"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "أريد كيلو تفاح، كيف نقول (كيلو) بالألمانية؟",
+      "options": [
+        "Das Kilo",
+        "Die Flasche",
+        "Das Buch",
+        "Der Tisch"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "shortsScript": {
+    "title": "كيف تتسوق في السوبرماركت الألماني؟ 🛒",
+    "hook": "هل ذهبت يوماً لسوبرماركت في ألمانيا ولم تعرف كيف تسأل عن السعر؟ تابع معي!",
+    "script": "أهلاً بك! في السوبرماركت الألماني تحتاج هذه الكلمات المهمة: لسؤال عن السعر تقول (Wie viel kostet das?). إذا كان السعر جيداً تقول (günstig) أي رخيص، وإذا كان مرتفعاً تقول (teuer) أي غالي. وللكميات تقول (ein Kilo) للكيلو، أو (eine Flasche) للزجاجة. لا تنسَ الإعجاب والاشتراك في قناة KlarDeutsch!",
+    "description": "تعلم أساسيات التسوق في السوبرماركت الألماني والأسعار في أقل من دقيقة. جرب الاختبار التفاعلي الآن: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-13",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #السوبرماركت_في_ألمانيا #A1"
+  }
+}
