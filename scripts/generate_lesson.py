@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 import urllib.request
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def get_sheet():
     return client.open_by_key(SPREADSHEET_ID).sheet1
 
 
-def get_available_model() -> str:
+def get_available_models() -> list[str]:
     url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
     req = urllib.request.Request(url, method="GET")
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -35,22 +36,23 @@ def get_available_model() -> str:
     for m in data.get("models", []):
         if "generateContent" in m.get("supportedGenerationMethods", []):
             name = m["name"].replace("models/", "")
-            models.append(name)
+            if "tts" not in name and "image" not in name:
+                models.append(name)
 
-    print("Available models:", models)
-    for preferred in ("flash-lite", "flash", "gemini"):
+    preferred = []
+    for key in ("flash-lite", "flash", "gemini"):
         for name in models:
-            if preferred in name and "tts" not in name and "image" not in name:
-                return name
-    if models:
-        return models[0]
-    raise RuntimeError("No compatible Gemini models found for this API key.")
+            if key in name and name not in preferred:
+                preferred.append(name)
+
+    print("Available models (ordered):", preferred)
+    if not preferred:
+        raise RuntimeError("No compatible Gemini models found for this API key.")
+    return preferred
 
 
 def call_gemini(lesson_id: str, level: str, topic: str) -> dict:
-    model_name = get_available_model()
-    print(f"Using model: {model_name}")
-
+    models = get_available_models()
     is_exam = lesson_id.lower().endswith("exam")
 
     if is_exam:
@@ -106,24 +108,43 @@ Return ONLY a valid JSON object (no markdown fences, no extra text) with this ex
   }}
 }}"""
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }).encode("utf-8")
 
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    last_error = None
+    for model_name in models[:5]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
+        for attempt in range(1, 3):
+            try:
+                print(f"Trying model: {model_name} (attempt {attempt})")
+                req = urllib.request.Request(
+                    url,
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
 
-    raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-    cleaned = re.sub(r"```json|```", "", raw_text).strip()
-    return json.loads(cleaned)
+                raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+                cleaned = re.sub(r"```json|```", "", raw_text).strip()
+                lesson = json.loads(cleaned)
+
+                quiz = lesson.get("quiz", [])
+                expected_min = 15 if is_exam else 5
+                if not isinstance(quiz, list) or len(quiz) < expected_min:
+                    raise ValueError(
+                        f"Quiz too short: got {len(quiz)} questions, expected at least {expected_min}."
+                    )
+                return lesson
+            except Exception as e:
+                last_error = e
+                print(f"Failed with {model_name} (attempt {attempt}): {e}")
+                time.sleep(5)
+
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_error}")
 
 
 def main():
