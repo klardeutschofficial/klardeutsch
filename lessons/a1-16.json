@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-16",
+  "level": "A1",
+  "title": "المهن والعمل والمقابلة البسيطة | Berufe und Arbeit",
+  "videoScript": {
+    "intro": "أهلاً بك في درس جديد من قناة KlarDeutsch! اليوم سنتعلم معاً كيفية التعبير عن مهنتك، الحديث عن عملك، وإجراء مقابلة شخصية بسيطة باللغة الألمانية."
+  },
+  "vocabulary": [
+    {
+      "de": "der Beruf, -e",
+      "ar": "المهنة / الوظيفة",
+      "exampleDe": "Was ist dein Beruf?",
+      "exampleAr": "ما هي مهنتك؟"
+    },
+    {
+      "de": "arbeiten",
+      "ar": "يعمل",
+      "exampleDe": "Ich arbeite als Koch.",
+      "exampleAr": "أنا أعمل طاهياً."
+    },
+    {
+      "de": "die Firma, Firmen",
+      "ar": "الشركة",
+      "exampleDe": "Er arbeitet in einer großen Firma.",
+      "exampleAr": "هو يعمل في شركة كبيرة."
+    },
+    {
+      "de": "der Arzt, Ärzte",
+      "ar": "الطبيب",
+      "exampleDe": "Sie ist Ärztية von Beruf.",
+      "exampleAr": "هي طبيبة من حيث المهنة."
+    },
+    {
+      "de": "die Arbeit, -en",
+      "ar": "العمل",
+      "exampleDe": "Die Arbeit macht Spaß.",
+      "exampleAr": "العمل ممتع."
+    },
+    {
+      "de": "arbeitslos",
+      "ar": "عامل عاطل عن العمل",
+      "exampleDe": "Er sucht einen Job, denn er ist arbeitslos.",
+      "exampleAr": "هو يبحث عن وظيفة لأنه عاطل عن العمل."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "كيف تسأل شخصاً عن مهنته بالألمانية؟",
+      "options": [
+        "Was ist dein Beruf?",
+        "Wie geht es dir?",
+        "Woher kommst du?",
+        "Wie alt bist du?"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "اختر المعنى الصحيح لكلمة (die Firma):",
+      "options": [
+        "المستشفى",
+        "المدرسة",
+        "الشركة",
+        "المصنع"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "ما هو الفعل المناسب لـ (Ich ... als Ingenieur)?",
+      "options": [
+        "spreche",
+        "arbeite",
+        "wohne",
+        "komme"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ما جمع كلمة (der Beruf)؟",
+      "options": [
+        "die Berufe",
+        "die Berufs",
+        "die Berufen",
+        "die Berüfe"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ماذا تعني كلمة (arbeitslos)؟",
+      "options": [
+        "موظف",
+        "مدير",
+        "عاطل عن العمل",
+        "طالب"
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "shortsScript": {
+    "title": "كيف تقول مهنتك بالألمانية؟ 🇩🇪",
+    "hook": "هل تعرف كيف تقول مهنتك بالألمانية في دقيقة واحدة؟",
+    "script": "أهلاً بك! لكي تقول مهنتك بالألمانية استخدم جملة 'Ich arbeite als...'. مثلاً: 'Ich arbeite als Arzt' يعني أنا أعمل طبيباً. ولتسأل شخصاً آخر تقول: 'Was ist dein Beruf?'. جربها الآن واكتب مهنتك في التعليقات!",
+    "description": "تعلم كيفية السؤال والجواب عن المهن والعمل باللغة الألمانية بطريقة سهلة وسريعة مع KlarDeutsch. تدرب الآن: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-16",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
