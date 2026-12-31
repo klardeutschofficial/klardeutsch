@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-15",
+  "level": "A1",
+  "title": "عند الطبيب وأعضاء الجسم | Beim Arzt und Körperteile",
+  "videoScript": {
+    "intro": "أهلاً بك في قناة KlarDeutsch لتعلم اللغة الألمانية! في درس اليوم، سنتعلم كيف نتحدث عن أعضاء الجسم، وكيف تصف شعورك بالتعب أو المرض عند زيارة الطبيب في ألمانيا."
+  },
+  "vocabulary": [
+    {
+      "de": "der Kopf",
+      "ar": "الرأس",
+      "exampleDe": "Mein Kopf tut weh.",
+      "exampleAr": "رأسي يؤلمني."
+    },
+    {
+      "de": "der Bauch",
+      "ar": "البطن",
+      "exampleDe": "Ich habe Bauchschmerzen.",
+      "exampleAr": "عندي ألم في البطن."
+    },
+    {
+      "de": "der Arzt",
+      "ar": "الطبيب",
+      "exampleDe": "Ich gehe zum Arzt.",
+      "exampleAr": "أنا ذاهب إلى الطبيب."
+    },
+    {
+      "de": "die Apotheke",
+      "ar": "الصيدلية",
+      "exampleDe": "Wo ist die nächste Apotheke?",
+      "exampleAr": "أين أقرب صيدلية؟"
+    },
+    {
+      "de": "krank",
+      "ar": "مريض",
+      "exampleDe": "Heute bin ich krank.",
+      "exampleAr": "اليوم أنا مريض."
+    },
+    {
+      "de": "die Medizin",
+      "ar": "الدواء / الطب",
+      "exampleDe": "Du musst Medizin nehmen.",
+      "exampleAr": "يجب عليك أن تتناول الدواء."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ما معنى كلمة (der Kopf) باللغة العربية؟",
+      "options": [
+        "الرأس",
+        "البطن",
+        "اليد",
+        "القدم"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "كيف تقول (أنا مريض) بالألمانية؟",
+      "options": [
+        "Ich bin gut",
+        "Ich bin krank",
+        "Ich bin müde",
+        "Ich bin alt"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ماذا تعني كلمة (die Apotheke)؟",
+      "options": [
+        "المستشفى",
+        "المدرسة",
+        "الصيدلية",
+        "المنزل"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "اختر الترجمة الصحيحة لكلمة (الطبيب):",
+      "options": [
+        "der Lehrer",
+        "der Arzt",
+        "der Student",
+        "der Fahrer"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "إذا كان لديك ألم في البطن، فماذا تقول؟",
+      "options": [
+        "Ich habe Kopfschmerzen",
+        "Ich habe Bauchschmerzen",
+        "Ich habe Hunger",
+        "Ich habe Zeit"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "shortsScript": {
+    "title": "تعلم أعضاء الجسم بالألمانية 🇩🇪",
+    "hook": "كيف تقول أن رأسك يؤلمك بالألمانية؟",
+    "script": "مرحباً! هل تشعر بالتعب اليوم؟ لنتعلم كيف نقول 'الرأس' بالألمانية: der Kopf. وإذا كان رأسك يؤلمك، تقول: Mein Kopf tut weh! لا تنسَ زيارة موقع KlarDeutsch للتمرين أكثر على الرابط في الوصف.",
+    "description": "تعلم كلمات أساسية عن الطبيب وأعضاء الجسم باللغة الألمانية بطريقة مبسطة. جرب الاختبار التفاعلي على موقعنا: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-15",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
