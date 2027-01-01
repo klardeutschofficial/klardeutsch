@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-17",
+  "level": "A1",
+  "title": "المواعيد والدعوات والاعتذار | Termine, Einladungen und Absagen",
+  "videoScript": {
+    "intro": "أهلاً بك في درس جديد على قناة KlarDeutsch! اليوم سنتعلم كيف تحدد موعداً، كيف تدعو شخصاً، وكيف تعتذر عن موعد بأبسط طريقة ممكنة لمستوى A1."
+  },
+  "vocabulary": [
+    {
+      "de": "der Termin",
+      "ar": "الموعد",
+      "exampleDe": "Ich habe morgen einen Termin.",
+      "exampleAr": "لدي موعد غداً."
+    },
+    {
+      "de": "die Einladung",
+      "ar": "الدعوة",
+      "exampleDe": "Vielen Dank für die Einladung.",
+      "exampleAr": "شكراً جزيلاً على الدعوة."
+    },
+    {
+      "de": "einladen",
+      "ar": "يدعو",
+      "exampleDe": "Ich möchte dich zum Essen einladen.",
+      "exampleAr": "أود دعوتك على العشاء."
+    },
+    {
+      "de": "absagen",
+      "ar": "يعتذر عن موعد / إلغاء موعد",
+      "exampleDe": "Leider muss ich den Termin absagen.",
+      "exampleAr": "للأسف يجب علي إلغاء الموعد."
+    },
+    {
+      "de": "verschoben",
+      "ar": "مؤجل",
+      "exampleDe": "Der Termin ist auf Freitag verschoben.",
+      "exampleAr": "تم تأجيل الموعد إلى يوم الجمعة."
+    },
+    {
+      "de": "passen",
+      "ar": "يناسب",
+      "exampleDe": "Passt es dir morgen um 15 Uhr?",
+      "exampleAr": "هل يناسبك غداً الساعة الثالثة عصراً؟"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "كيف تقول \"شكراً جزيلاً على الدعوة\" باللغة الألمانية؟",
+      "options": [
+        "Vielen Dank für die Einladung.",
+        "Ich habe einen Termin.",
+        "Der Termin ist verschoben.",
+        "Leider muss ich absagen."
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ما معنى كلمة \"absagen\"؟",
+      "options": [
+        "يوافق",
+        "يدعو",
+        "يعتذر عن موعد / يلغي",
+        "يتحدث"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "اختر الجملة الصحيحة للسؤال عن الموعد المناسب:",
+      "options": [
+        "Passt es dir morgen?",
+        "Ich lade dich ein.",
+        "Danke für den Termin.",
+        "Ich sage den Termin ab."
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ما هو الفعل المناسب لـ \"أنا أود دعوتك\"؟",
+      "options": [
+        "absagen",
+        "einladen",
+        "machen",
+        "kaufen"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "كيف تعتذر وتقول \"للأسف يجب علي إلغاء الموعد\"؟",
+      "options": [
+        "Ich habe einen Termin.",
+        "Passt es dir?",
+        "Leider muss ich den Termin absagen.",
+        "Danke für die Einladung."
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "shortsScript": {
+    "title": "كيف تعتذر عن موعد باللغة الألمانية؟ Absagen",
+    "hook": "هل عُزمت على موعد وتريد الاعتذار بالألمانية دون إحراج؟",
+    "script": "أهلاً بك! لكي تقول \"للأسف يجب علي إلغاء الموعد\" باللغة الألمانية تقول: Leider muss ich den Termin absagen. ولتقول \"شكراً على الدعوة\": Vielen Dank für die Einladung. جرب التدرب واختبر نفسك على موقعنا عبر الرابط في الوصف!",
+    "description": "تعلم كيفية الاعتذار عن المواعيد والدعوات بالألمانية في ثوانٍ معدودة! جرب الاختبار التفاعلي الآن: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-17",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
