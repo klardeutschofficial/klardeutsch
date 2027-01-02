@@ -1,0 +1,105 @@
+{
+  "lessonId": "a1-18",
+  "level": "A1",
+  "title": "الملابس والألوان ووصف المظهر | Kleidung und Farben",
+  "videoScript": {
+    "intro": "أهلاً بكم في قناة KlarDeutsch! اليوم سنتعلم معاً كيف نتحدث عن الملابس، الألوان، وكيف نوصف ما يرتديه الأشخاص باللغة الألمانية بطريقة سهلة وممتعة."
+  },
+  "vocabulary": [
+    {
+      "de": "das Hemd, -en",
+      "ar": "القميص",
+      "exampleDe": "Er trägt ein weißes Hemd.",
+      "exampleAr": "هو يرتدي قميصاً أبيض."
+    },
+    {
+      "de": "die Hose, -n",
+      "ar": "البنطال",
+      "exampleDe": "Die blaue Hose ist modern.",
+      "exampleAr": "البنطال الأزرق حديث."
+    },
+    {
+      "de": "rot",
+      "ar": "أحمر",
+      "exampleDe": "Sie hat eine rote Jacke.",
+      "exampleAr": "لدياها سترة حمراء."
+    },
+    {
+      "de": "blau",
+      "ar": "أزرق",
+      "exampleDe": "Der Himmel ist heute blau.",
+      "exampleAr": "السماء زرقاء اليوم."
+    },
+    {
+      "de": "trägt",
+      "ar": "يرتدي / ترتدي",
+      "exampleDe": "Anna trägt ein schönes Kleid.",
+      "exampleAr": "آنا ترتدي فساتناً جميلاً."
+    },
+    {
+      "de": "die Schuhe",
+      "ar": "الأحذية",
+      "exampleDe": "Meine Schuhe sind neu.",
+      "exampleAr": "أحذيتي جديدة."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ما معنى كلمة (rot) باللغة العربية؟",
+      "options": [
+        "أزرق",
+        "أحمر",
+        "أصفر",
+        "أسود"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "ما هي الترجمة الصحيحة لكلمة (البنطال) بالألمانية؟",
+      "options": [
+        "das Hemd",
+        "die Hose",
+        "die Jacke",
+        "der Schuh"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "اختر الجملة الصحيحة لقول: \"هو يرتدي قميصاً أبيض\"",
+      "options": [
+        "Er trägt ein weißes Hemd.",
+        "Sie trägt eine blaue Hose.",
+        "Er ist rot.",
+        "Das Hemd ist klein."
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "ماذا تعني كلمة (trägt)؟",
+      "options": [
+        "يأكل",
+        "يشرب",
+        "يرتدي",
+        "ينام"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "question": "ما معنى كلمة (blau)؟",
+      "options": [
+        "أخضر",
+        "أصفر",
+        "أزرق",
+        "أبيض"
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "shortsScript": {
+    "title": "تعلم ملابس وألوان الألمانية مع KlarDeutsch!",
+    "hook": "كيف تقول \"قميص أبيض\" بالألمانية؟ تعال نتعلمها في ثوانٍ!",
+    "script": "مرحباً بكم! هل تعرفون كيف توصفون ملابسكم بالألمانية؟ كلمة \"قميص\" تعني das Hemd، و\"أبيض\" تعني weiß. عندما تقول \"هو يرتدي قميصاً أبيض\" تقول: Er trägt ein weißes Hemd. لا تنسوا زيارة موقع KlarDeutsch للتمرينات التفاعلية! Tschüss!",
+    "description": "تعلم مفردات الملابس والألوان باللغة الألمانية بطريقة سريعة وممتعة. جرب الاختبار التفاعلي الآن على موقعنا: https://klardeutschofficial.github.io/klardeutsch/?lesson=a1-18",
+    "hashtags": "#تعلم_الألمانية #KlarDeutsch #الألمانية_للمبتدئين #A1"
+  }
+}
